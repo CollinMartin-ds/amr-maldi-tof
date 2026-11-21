@@ -1,0 +1,15 @@
+numpy
+pandas
+scipy
+scikit-learn
+lightgbm
+torch
+shap
+matplotlib
+seaborn
+pyyaml
+tqdm
+jupyter
+pytest
+# maldi-learn (DRIAMS loading / preprocessing)
+git+https://github.com/BorgwardtLab/maldi-learn.git

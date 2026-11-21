@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data: never commit raw or processed data
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+
+# Large artefacts
+*.pt
+*.ckpt
+*.pkl
+*.joblib
+outputs/
+multirun/
+wandb/
+mlruns/
+
+# LaTeX
+poster/*.aux
+poster/*.log
+poster/*.out
+poster/*.fls
+poster/*.fdb_latexmk
+poster/*.synctex.gz
+poster/*.nav
+poster/*.snm
+poster/*.toc
+
+# OS
+.DS_Store
