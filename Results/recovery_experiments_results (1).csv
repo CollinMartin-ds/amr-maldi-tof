@@ -1,0 +1,217 @@
+pair,shift,model,method,auroc,auprc
+S_aureus_oxacillin,temporal,lgbm,0_zero_shot,0.8333462595761916,0.6466255170669076
+S_aureus_oxacillin,temporal,logreg,0_zero_shot,0.7782459950190876,0.6202641688636357
+S_aureus_oxacillin,temporal,mlp,0_zero_shot,0.8151547271270132,0.6866025041119053
+S_aureus_oxacillin,temporal,lgbm,1_unsupervised_zscore,0.8379307670432512,0.6452280332918652
+S_aureus_oxacillin,temporal,logreg,1_unsupervised_zscore,0.7807450686383495,0.5443497100968573
+S_aureus_oxacillin,temporal,mlp,1_unsupervised_zscore,0.7843557991434209,0.6126274958891834
+S_aureus_oxacillin,temporal,lgbm,2_finetuned_k=25,0.8333462595761916,0.6466255170669076
+S_aureus_oxacillin,temporal,logreg,2_finetuned_k=25,0.7711624139327662,0.6096371088345355
+S_aureus_oxacillin,temporal,mlp,2_finetuned_k=25,0.8086226657359771,0.6837536455416715
+S_aureus_oxacillin,temporal,lgbm,3_target_only_k=25,0.5,0.1462655601659751
+S_aureus_oxacillin,temporal,logreg,3_target_only_k=25,0.5223494739019157,0.14818174505239712
+S_aureus_oxacillin,temporal,mlp,3_target_only_k=25,0.6429771722551123,0.37119632584668577
+S_aureus_oxacillin,temporal,lgbm,2_finetuned_k=50,0.8319502253475005,0.6482628518591224
+S_aureus_oxacillin,temporal,logreg,2_finetuned_k=50,0.785139991210155,0.6197586871504476
+S_aureus_oxacillin,temporal,mlp,2_finetuned_k=50,0.8178520031367683,0.6894038264189083
+S_aureus_oxacillin,temporal,lgbm,3_target_only_k=50,0.6049050782899443,0.2592588087785755
+S_aureus_oxacillin,temporal,logreg,3_target_only_k=50,0.5655317425437122,0.18635781417618047
+S_aureus_oxacillin,temporal,mlp,3_target_only_k=50,0.6774299182199702,0.37023315530290773
+S_aureus_oxacillin,temporal,lgbm,2_finetuned_20pct (n=240),0.7072981567177684,0.25885060897116985
+S_aureus_oxacillin,temporal,logreg,2_finetuned_20pct (n=240),0.8139655127840542,0.6498310918510879
+S_aureus_oxacillin,temporal,mlp,2_finetuned_20pct (n=240),0.8125953310410796,0.6835006703088541
+S_aureus_oxacillin,temporal,lgbm,3_target_only_20pct (n=240),0.7410356505778032,0.47964258745427873
+S_aureus_oxacillin,temporal,logreg,3_target_only_20pct (n=240),0.7680945856277415,0.46789787627960333
+S_aureus_oxacillin,temporal,mlp,3_target_only_20pct (n=240),0.8004618977448015,0.64053123810247
+E_coli_ceftriaxone,temporal,lgbm,0_zero_shot,0.8449169004964386,0.6935856115397545
+E_coli_ceftriaxone,temporal,logreg,0_zero_shot,0.8617796244334124,0.7037626585172642
+E_coli_ceftriaxone,temporal,mlp,0_zero_shot,0.8506043600259011,0.7274224422728914
+E_coli_ceftriaxone,temporal,lgbm,1_unsupervised_zscore,0.864709691344701,0.7107530007821606
+E_coli_ceftriaxone,temporal,logreg,1_unsupervised_zscore,0.8539715087416362,0.6525361938636263
+E_coli_ceftriaxone,temporal,mlp,1_unsupervised_zscore,0.8481221670623786,0.6336036784801172
+E_coli_ceftriaxone,temporal,lgbm,2_finetuned_k=25,0.8449169004964386,0.6935856115397545
+E_coli_ceftriaxone,temporal,logreg,2_finetuned_k=25,0.8540848262464926,0.6815786144274212
+E_coli_ceftriaxone,temporal,mlp,2_finetuned_k=25,0.8426397582559897,0.715406767083047
+E_coli_ceftriaxone,temporal,lgbm,3_target_only_k=25,0.5,0.1848512173128945
+E_coli_ceftriaxone,temporal,logreg,3_target_only_k=25,0.5261709475501835,0.18929574792278658
+E_coli_ceftriaxone,temporal,mlp,3_target_only_k=25,0.6040146773149148,0.22964338131898127
+E_coli_ceftriaxone,temporal,lgbm,2_finetuned_k=50,0.8459205698251673,0.6884740347262039
+E_coli_ceftriaxone,temporal,logreg,2_finetuned_k=50,0.8493146988992014,0.6736416730232885
+E_coli_ceftriaxone,temporal,mlp,2_finetuned_k=50,0.8437081804446362,0.7194847939609214
+E_coli_ceftriaxone,temporal,lgbm,3_target_only_k=50,0.6586391107273905,0.2993164841711843
+E_coli_ceftriaxone,temporal,logreg,3_target_only_k=50,0.6680822361320958,0.377800642175819
+E_coli_ceftriaxone,temporal,mlp,3_target_only_k=50,0.6627428232246924,0.35135680268449165
+E_coli_ceftriaxone,temporal,lgbm,2_finetuned_20pct (n=277),0.8340923807468165,0.6634377628188398
+E_coli_ceftriaxone,temporal,logreg,2_finetuned_20pct (n=277),0.8555633498812865,0.6894876933748109
+E_coli_ceftriaxone,temporal,mlp,2_finetuned_20pct (n=277),0.8488506367364559,0.7263608166559444
+E_coli_ceftriaxone,temporal,lgbm,3_target_only_20pct (n=277),0.8006367364558602,0.5723816026686481
+E_coli_ceftriaxone,temporal,logreg,3_target_only_20pct (n=277),0.7838171810921648,0.5670696929367084
+E_coli_ceftriaxone,temporal,mlp,3_target_only_20pct (n=277),0.7900172674293114,0.5788265402809709
+K_pneumoniae_ceftriaxone,temporal,lgbm,0_zero_shot,0.7818569810992074,0.6265522835650816
+K_pneumoniae_ceftriaxone,temporal,logreg,0_zero_shot,0.7971213308945214,0.6373171492620925
+K_pneumoniae_ceftriaxone,temporal,mlp,0_zero_shot,0.8050910199459976,0.6579035684780219
+K_pneumoniae_ceftriaxone,temporal,lgbm,1_unsupervised_zscore,0.7883241877885201,0.5869158632562008
+K_pneumoniae_ceftriaxone,temporal,logreg,1_unsupervised_zscore,0.7874531835205993,0.5825123908009239
+K_pneumoniae_ceftriaxone,temporal,mlp,1_unsupervised_zscore,0.7582963156519467,0.6148796935613191
+K_pneumoniae_ceftriaxone,temporal,lgbm,2_finetuned_k=25,0.7818569810992074,0.6265522835650816
+K_pneumoniae_ceftriaxone,temporal,logreg,2_finetuned_k=25,0.8116017768487065,0.6830109072496191
+K_pneumoniae_ceftriaxone,temporal,mlp,2_finetuned_k=25,0.8030441599163836,0.648945420128776
+K_pneumoniae_ceftriaxone,temporal,lgbm,3_target_only_k=25,0.5,0.13870967741935483
+K_pneumoniae_ceftriaxone,temporal,logreg,3_target_only_k=25,0.5893868129953836,0.2547681880405321
+K_pneumoniae_ceftriaxone,temporal,mlp,3_target_only_k=25,0.6445649333681734,0.3138931860178889
+K_pneumoniae_ceftriaxone,temporal,lgbm,2_finetuned_k=50,0.7818569810992074,0.6265522835650816
+K_pneumoniae_ceftriaxone,temporal,logreg,2_finetuned_k=50,0.8109485236477659,0.6613589584461941
+K_pneumoniae_ceftriaxone,temporal,mlp,2_finetuned_k=50,0.7988851145370613,0.6532976021245838
+K_pneumoniae_ceftriaxone,temporal,lgbm,3_target_only_k=50,0.6121635746015155,0.24689504428174774
+K_pneumoniae_ceftriaxone,temporal,logreg,3_target_only_k=50,0.6197630868391256,0.24493262533716714
+K_pneumoniae_ceftriaxone,temporal,mlp,3_target_only_k=50,0.6937766745057052,0.30907091716354046
+K_pneumoniae_ceftriaxone,temporal,lgbm,2_finetuned_20pct (n=155),0.6827040327497605,0.21762782179506762
+K_pneumoniae_ceftriaxone,temporal,logreg,2_finetuned_20pct (n=155),0.8019336294747844,0.6871150891414728
+K_pneumoniae_ceftriaxone,temporal,mlp,2_finetuned_20pct (n=155),0.8037409633307204,0.6500732693327923
+K_pneumoniae_ceftriaxone,temporal,lgbm,3_target_only_20pct (n=155),0.7312516331330023,0.5293963143123833
+K_pneumoniae_ceftriaxone,temporal,logreg,3_target_only_20pct (n=155),0.7063626861771622,0.4300916958312308
+K_pneumoniae_ceftriaxone,temporal,mlp,3_target_only_20pct (n=155),0.7302935284382894,0.5048590571042968
+S_aureus_oxacillin,cross_site,lgbm,0_zero_shot,0.6298533007334963,0.19282225299295336
+S_aureus_oxacillin,cross_site,logreg,0_zero_shot,0.6505378973105135,0.15974252854946372
+S_aureus_oxacillin,cross_site,mlp,0_zero_shot,0.5956968215158924,0.07960227213078902
+S_aureus_oxacillin,cross_site,lgbm,1_unsupervised_zscore,0.7136185819070905,0.170828722665736
+S_aureus_oxacillin,cross_site,logreg,1_unsupervised_zscore,0.6552322738386308,0.18212859877794488
+S_aureus_oxacillin,cross_site,mlp,1_unsupervised_zscore,0.648679706601467,0.13095208807663639
+S_aureus_oxacillin,cross_site,lgbm,2_finetuned_k=25,0.6298533007334963,0.19282225299295336
+S_aureus_oxacillin,cross_site,logreg,2_finetuned_k=25,0.64119804400978,0.18329833238663118
+S_aureus_oxacillin,cross_site,mlp,2_finetuned_k=25,0.6088997555012226,0.08611590171163279
+S_aureus_oxacillin,cross_site,lgbm,3_target_only_k=25,0.5,0.0576036866359447
+S_aureus_oxacillin,cross_site,logreg,3_target_only_k=25,0.6005134474327627,0.11650394079796095
+S_aureus_oxacillin,cross_site,mlp,3_target_only_k=25,0.5325672371638142,0.08095004805414584
+S_aureus_oxacillin,cross_site,lgbm,2_finetuned_k=50,0.6244009779951101,0.20884573456311578
+S_aureus_oxacillin,cross_site,logreg,2_finetuned_k=50,0.6489731051344743,0.15768357452060527
+S_aureus_oxacillin,cross_site,mlp,2_finetuned_k=50,0.6062836185819072,0.08151558199031109
+S_aureus_oxacillin,cross_site,lgbm,3_target_only_k=50,0.4825672371638142,0.058443373657028966
+S_aureus_oxacillin,cross_site,logreg,3_target_only_k=50,0.5765525672371639,0.07426498019528784
+S_aureus_oxacillin,cross_site,mlp,3_target_only_k=50,0.4975550122249389,0.06031380796606721
+S_aureus_oxacillin,cross_site,lgbm,2_finetuned_20pct (n=216),0.6299511002444987,0.16953484908038094
+S_aureus_oxacillin,cross_site,logreg,2_finetuned_20pct (n=216),0.6978973105134475,0.20200095713145208
+S_aureus_oxacillin,cross_site,mlp,2_finetuned_20pct (n=216),0.6041809290953545,0.08036781793305195
+S_aureus_oxacillin,cross_site,lgbm,3_target_only_20pct (n=216),0.6376283618581907,0.0985118551964768
+S_aureus_oxacillin,cross_site,logreg,3_target_only_20pct (n=216),0.5959413202933985,0.08705140431070789
+S_aureus_oxacillin,cross_site,mlp,3_target_only_20pct (n=216),0.6387286063569683,0.09874018786069444
+E_coli_ceftriaxone,cross_site,lgbm,0_zero_shot,0.6977000063784016,0.36377279732689505
+E_coli_ceftriaxone,cross_site,logreg,0_zero_shot,0.6818351821033648,0.2687075363213122
+E_coli_ceftriaxone,cross_site,mlp,0_zero_shot,0.6994801602718359,0.2817895053111904
+E_coli_ceftriaxone,cross_site,lgbm,1_unsupervised_zscore,0.6721052204317598,0.3544576590585855
+E_coli_ceftriaxone,cross_site,logreg,1_unsupervised_zscore,0.6845126611271216,0.2880224212160969
+E_coli_ceftriaxone,cross_site,mlp,1_unsupervised_zscore,0.6536194529650869,0.27304580183402016
+E_coli_ceftriaxone,cross_site,lgbm,2_finetuned_k=25,0.6977000063784016,0.36377279732689505
+E_coli_ceftriaxone,cross_site,logreg,2_finetuned_k=25,0.6993728871544791,0.2731954069857592
+E_coli_ceftriaxone,cross_site,mlp,2_finetuned_k=25,0.6945774888812863,0.2820575335449174
+E_coli_ceftriaxone,cross_site,lgbm,3_target_only_k=25,0.5,0.12645058023209282
+E_coli_ceftriaxone,cross_site,logreg,3_target_only_k=25,0.5851125208022869,0.16438281949561978
+E_coli_ceftriaxone,cross_site,mlp,3_target_only_k=25,0.5289782380535438,0.1370106567288138
+E_coli_ceftriaxone,cross_site,lgbm,2_finetuned_k=50,0.6977000063784016,0.36377279732689505
+E_coli_ceftriaxone,cross_site,logreg,2_finetuned_k=50,0.7053932284569487,0.30082802012927895
+E_coli_ceftriaxone,cross_site,mlp,2_finetuned_k=50,0.6997106525104808,0.28413483711805504
+E_coli_ceftriaxone,cross_site,lgbm,3_target_only_k=50,0.588111819178114,0.18988062938758582
+E_coli_ceftriaxone,cross_site,logreg,3_target_only_k=50,0.6543703647865845,0.22353497745152331
+E_coli_ceftriaxone,cross_site,mlp,3_target_only_k=50,0.6157418950810927,0.17861567958572425
+E_coli_ceftriaxone,cross_site,lgbm,2_finetuned_20pct (n=624),0.5725448952492506,0.14909895214533964
+E_coli_ceftriaxone,cross_site,logreg,2_finetuned_20pct (n=624),0.7246777457569133,0.34691188647449644
+E_coli_ceftriaxone,cross_site,mlp,2_finetuned_20pct (n=624),0.7250676980348724,0.34343140670819433
+E_coli_ceftriaxone,cross_site,lgbm,3_target_only_20pct (n=624),0.7165771757597547,0.33503706445243947
+E_coli_ceftriaxone,cross_site,logreg,3_target_only_20pct (n=624),0.7083838290124495,0.3555141239750813
+E_coli_ceftriaxone,cross_site,mlp,3_target_only_20pct (n=624),0.7221792968682048,0.34800657688998
+K_pneumoniae_ceftriaxone,cross_site,lgbm,0_zero_shot,0.6546927451617782,0.21388204080155127
+K_pneumoniae_ceftriaxone,cross_site,logreg,0_zero_shot,0.6265372397434206,0.12633618800403362
+K_pneumoniae_ceftriaxone,cross_site,mlp,0_zero_shot,0.6428325442625272,0.20381300286386295
+K_pneumoniae_ceftriaxone,cross_site,lgbm,1_unsupervised_zscore,0.608787169740878,0.2336355630496777
+K_pneumoniae_ceftriaxone,cross_site,logreg,1_unsupervised_zscore,0.5912559582623921,0.18353497400942642
+K_pneumoniae_ceftriaxone,cross_site,mlp,1_unsupervised_zscore,0.5713591436194694,0.16446302465401785
+K_pneumoniae_ceftriaxone,cross_site,lgbm,2_finetuned_k=25,0.6546927451617782,0.21388204080155127
+K_pneumoniae_ceftriaxone,cross_site,logreg,2_finetuned_k=25,0.6766880268294803,0.14015180991598153
+K_pneumoniae_ceftriaxone,cross_site,mlp,2_finetuned_k=25,0.6598809795850057,0.20545843961417062
+K_pneumoniae_ceftriaxone,cross_site,lgbm,3_target_only_k=25,0.5,0.07350187265917603
+K_pneumoniae_ceftriaxone,cross_site,logreg,3_target_only_k=25,0.6344161466094631,0.1518902203772725
+K_pneumoniae_ceftriaxone,cross_site,mlp,3_target_only_k=25,0.6649243811614307,0.14681216571117933
+K_pneumoniae_ceftriaxone,cross_site,lgbm,2_finetuned_k=50,0.6697231761521453,0.23066642295145562
+K_pneumoniae_ceftriaxone,cross_site,logreg,2_finetuned_k=50,0.6647666742838017,0.14646418243711884
+K_pneumoniae_ceftriaxone,cross_site,mlp,2_finetuned_k=50,0.6412715680247697,0.2082644073821016
+K_pneumoniae_ceftriaxone,cross_site,lgbm,3_target_only_k=50,0.5520159123021019,0.08779945779740428
+K_pneumoniae_ceftriaxone,cross_site,logreg,3_target_only_k=50,0.6550499995172239,0.1277113943431636
+K_pneumoniae_ceftriaxone,cross_site,mlp,3_target_only_k=50,0.6785611983147893,0.158757622679647
+K_pneumoniae_ceftriaxone,cross_site,lgbm,2_finetuned_20pct (n=533),0.5785637731209547,0.08320040988079704
+K_pneumoniae_ceftriaxone,cross_site,logreg,2_finetuned_20pct (n=533),0.6851977612060391,0.16540196329622467
+K_pneumoniae_ceftriaxone,cross_site,mlp,2_finetuned_20pct (n=533),0.6254590396616704,0.19885336297224904
+K_pneumoniae_ceftriaxone,cross_site,lgbm,3_target_only_20pct (n=533),0.6084106043391921,0.11255731624743458
+K_pneumoniae_ceftriaxone,cross_site,logreg,3_target_only_20pct (n=533),0.663102705799429,0.161633346520494
+K_pneumoniae_ceftriaxone,cross_site,mlp,3_target_only_20pct (n=533),0.6771514919392474,0.16329453808786715
+S_aureus_oxacillin,combined,lgbm,0_zero_shot,0.7134474327628362,0.2778776346558255
+S_aureus_oxacillin,combined,logreg,0_zero_shot,0.6494376528117359,0.1448115570224796
+S_aureus_oxacillin,combined,mlp,0_zero_shot,0.6070415647921761,0.09301805049170594
+S_aureus_oxacillin,combined,lgbm,1_unsupervised_zscore,0.7157701711491442,0.2143476084657128
+S_aureus_oxacillin,combined,logreg,1_unsupervised_zscore,0.6729339853300733,0.16901732512498868
+S_aureus_oxacillin,combined,mlp,1_unsupervised_zscore,0.6496577017114915,0.1607339979993772
+S_aureus_oxacillin,combined,lgbm,2_finetuned_k=25,0.7134474327628362,0.2778776346558255
+S_aureus_oxacillin,combined,logreg,2_finetuned_k=25,0.6662102689486553,0.16458894102975435
+S_aureus_oxacillin,combined,mlp,2_finetuned_k=25,0.6130562347188263,0.10593487118625947
+S_aureus_oxacillin,combined,lgbm,3_target_only_k=25,0.5,0.0576036866359447
+S_aureus_oxacillin,combined,logreg,3_target_only_k=25,0.6005134474327627,0.11650394079796095
+S_aureus_oxacillin,combined,mlp,3_target_only_k=25,0.5325672371638142,0.08095004805414584
+S_aureus_oxacillin,combined,lgbm,2_finetuned_k=50,0.7034963325183374,0.28082578128995345
+S_aureus_oxacillin,combined,logreg,2_finetuned_k=50,0.6628117359413203,0.19230222361499608
+S_aureus_oxacillin,combined,mlp,2_finetuned_k=50,0.6104889975550122,0.10622998749804756
+S_aureus_oxacillin,combined,lgbm,3_target_only_k=50,0.4825672371638142,0.058443373657028966
+S_aureus_oxacillin,combined,logreg,3_target_only_k=50,0.5765525672371639,0.07426498019528784
+S_aureus_oxacillin,combined,mlp,3_target_only_k=50,0.4975550122249389,0.06031380796606721
+S_aureus_oxacillin,combined,lgbm,2_finetuned_20pct (n=216),0.6743765281173594,0.1323243702960945
+S_aureus_oxacillin,combined,logreg,2_finetuned_20pct (n=216),0.6745476772616136,0.22377872256083606
+S_aureus_oxacillin,combined,mlp,2_finetuned_20pct (n=216),0.611638141809291,0.10705582421342352
+S_aureus_oxacillin,combined,lgbm,3_target_only_20pct (n=216),0.6376283618581907,0.0985118551964768
+S_aureus_oxacillin,combined,logreg,3_target_only_20pct (n=216),0.5959413202933985,0.08705140431070789
+S_aureus_oxacillin,combined,mlp,3_target_only_20pct (n=216),0.6387286063569683,0.09874018786069444
+E_coli_ceftriaxone,combined,lgbm,0_zero_shot,0.7287700702204029,0.3889678193867988
+E_coli_ceftriaxone,combined,logreg,0_zero_shot,0.7118542593226137,0.29047684127544077
+E_coli_ceftriaxone,combined,mlp,0_zero_shot,0.7182007688873168,0.3007937524482473
+E_coli_ceftriaxone,combined,lgbm,1_unsupervised_zscore,0.7259099369697954,0.40423074260406267
+E_coli_ceftriaxone,combined,logreg,1_unsupervised_zscore,0.6862826675635086,0.2870121411390064
+E_coli_ceftriaxone,combined,mlp,1_unsupervised_zscore,0.661559838104571,0.26807425852140404
+E_coli_ceftriaxone,combined,lgbm,2_finetuned_k=25,0.7287700702204029,0.3889678193867988
+E_coli_ceftriaxone,combined,logreg,2_finetuned_k=25,0.7128327641093142,0.282170228479916
+E_coli_ceftriaxone,combined,mlp,2_finetuned_k=25,0.7165394852050075,0.29487868457454974
+E_coli_ceftriaxone,combined,lgbm,3_target_only_k=25,0.5,0.12645058023209282
+E_coli_ceftriaxone,combined,logreg,3_target_only_k=25,0.5851125208022869,0.16438281949561978
+E_coli_ceftriaxone,combined,mlp,3_target_only_k=25,0.5289782380535438,0.1370106567288138
+E_coli_ceftriaxone,combined,lgbm,2_finetuned_k=50,0.7280727949575837,0.3874198712269971
+E_coli_ceftriaxone,combined,logreg,2_finetuned_k=50,0.730893788016723,0.30412088223430467
+E_coli_ceftriaxone,combined,mlp,2_finetuned_k=50,0.7203839217891996,0.31255856075154653
+E_coli_ceftriaxone,combined,lgbm,3_target_only_k=50,0.588111819178114,0.18988062938758582
+E_coli_ceftriaxone,combined,logreg,3_target_only_k=50,0.6543703647865845,0.22353497745152331
+E_coli_ceftriaxone,combined,mlp,3_target_only_k=50,0.6157418950810927,0.17861567958572425
+E_coli_ceftriaxone,combined,lgbm,2_finetuned_20pct (n=624),0.7179876722893243,0.3726558364763553
+E_coli_ceftriaxone,combined,logreg,2_finetuned_20pct (n=624),0.7350122059411912,0.3734163328452209
+E_coli_ceftriaxone,combined,mlp,2_finetuned_20pct (n=624),0.7395089790498501,0.35404474407657255
+E_coli_ceftriaxone,combined,lgbm,3_target_only_20pct (n=624),0.7165771757597547,0.33503706445243947
+E_coli_ceftriaxone,combined,logreg,3_target_only_20pct (n=624),0.7083838290124495,0.3555141239750813
+E_coli_ceftriaxone,combined,mlp,3_target_only_20pct (n=624),0.7221792968682048,0.34800657688998
+K_pneumoniae_ceftriaxone,combined,lgbm,0_zero_shot,0.674624963389475,0.19687583071733275
+K_pneumoniae_ceftriaxone,combined,logreg,0_zero_shot,0.6241909476252241,0.13221370508965918
+K_pneumoniae_ceftriaxone,combined,mlp,0_zero_shot,0.642925880986022,0.14754468241899346
+K_pneumoniae_ceftriaxone,combined,lgbm,1_unsupervised_zscore,0.5870558057051267,0.22512292165173825
+K_pneumoniae_ceftriaxone,combined,logreg,1_unsupervised_zscore,0.574909157619978,0.15196167424824494
+K_pneumoniae_ceftriaxone,combined,mlp,1_unsupervised_zscore,0.530702954268224,0.1287140873918772
+K_pneumoniae_ceftriaxone,combined,lgbm,2_finetuned_k=25,0.674624963389475,0.19687583071733275
+K_pneumoniae_ceftriaxone,combined,logreg,2_finetuned_k=25,0.663897677202988,0.13985940642433445
+K_pneumoniae_ceftriaxone,combined,mlp,2_finetuned_k=25,0.6517928697180265,0.14922175900244775
+K_pneumoniae_ceftriaxone,combined,lgbm,3_target_only_k=25,0.5,0.07350187265917603
+K_pneumoniae_ceftriaxone,combined,logreg,3_target_only_k=25,0.6344161466094631,0.1518902203772725
+K_pneumoniae_ceftriaxone,combined,mlp,3_target_only_k=25,0.6649243811614307,0.14681216571117933
+K_pneumoniae_ceftriaxone,combined,lgbm,2_finetuned_k=50,0.674624963389475,0.19687583071733275
+K_pneumoniae_ceftriaxone,combined,logreg,2_finetuned_k=50,0.6631091428148423,0.15475518440472769
+K_pneumoniae_ceftriaxone,combined,mlp,2_finetuned_k=50,0.6446606566399422,0.14865303691162032
+K_pneumoniae_ceftriaxone,combined,lgbm,3_target_only_k=50,0.5520159123021019,0.08779945779740428
+K_pneumoniae_ceftriaxone,combined,logreg,3_target_only_k=50,0.6550499995172239,0.1277113943431636
+K_pneumoniae_ceftriaxone,combined,mlp,3_target_only_k=50,0.6785611983147893,0.158757622679647
+K_pneumoniae_ceftriaxone,combined,lgbm,2_finetuned_20pct (n=533),0.6585420803790115,0.11435157014670701
+K_pneumoniae_ceftriaxone,combined,logreg,2_finetuned_20pct (n=533),0.6743192051573368,0.17283937959779533
+K_pneumoniae_ceftriaxone,combined,mlp,2_finetuned_20pct (n=533),0.6138305713173029,0.1401357592072309
+K_pneumoniae_ceftriaxone,combined,lgbm,3_target_only_20pct (n=533),0.6084106043391921,0.11255731624743458
+K_pneumoniae_ceftriaxone,combined,logreg,3_target_only_20pct (n=533),0.663102705799429,0.161633346520494
+K_pneumoniae_ceftriaxone,combined,mlp,3_target_only_20pct (n=533),0.6771514919392474,0.16329453808786715

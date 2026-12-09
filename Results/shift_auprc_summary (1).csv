@@ -1,0 +1,10 @@
+Pair,Model,(DRIAMS-A CV),Combined (A 15-17 -> B/C/D 18),Spatial (A 18 -> B/C/D 18),Temporal (A 15-17 -> 18)
+E_coli_ceftriaxone,lgbm,,0.4016,0.3941,0.7063
+E_coli_ceftriaxone,logreg,,0.3027,0.2632,0.7022
+E_coli_ceftriaxone,mlp,,0.303,0.2776,0.7165
+K_pneumoniae_ceftriaxone,lgbm,,0.1846,0.1934,0.6405
+K_pneumoniae_ceftriaxone,logreg,,0.1244,0.1263,0.5975
+K_pneumoniae_ceftriaxone,mlp,,0.1371,0.2026,0.6387
+S_aureus_oxacillin,lgbm,,0.2566,0.1489,0.6813
+S_aureus_oxacillin,logreg,,0.1185,0.1231,0.6706
+S_aureus_oxacillin,mlp,,0.0962,0.0786,0.6553
