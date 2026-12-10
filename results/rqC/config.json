@@ -18,6 +18,7 @@
   "drop_locked_test": false,
   "out": "/Users/collin/Documents/ML_Health/amr-maldi-tof/results/rqC",
   "tables_only": false,
+  "redo": false,
   "seed": 0,
   "budgets": [
     25,

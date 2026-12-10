@@ -37,7 +37,7 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
-from sklearn.model_selection import StratifiedShuffleSplit
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedShuffleSplit
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -109,26 +109,46 @@ def finetune(name, base, p, X_src, y_src, X_k, y_k, seed=SEED):
 
 
 # ----------------------------------------------------------------------------- data
-def load_shift(pair, shift, drop_locked_test=False):
-    """Return X_src, y_src, X_tgt, y_tgt, site_tgt."""
+def load_shift(pair, shift, drop_locked_test=False, src_groups=False):
+    """Return X_src, y_src, X_tgt, y_tgt, site_tgt, groups_tgt (case IDs, or None where they do not exist).
+
+    drop_locked_test: the locked DRIAMS-A test spectra are removed from every training set, and the temporal
+    test set becomes the locked 2018 test spectra only. Those were never used for training or for choosing
+    hyperparameters, so the temporal result is then free of both leaks.
+    """
     z = np.load(A_DIR / f"{pair}.npz", allow_pickle=True)
     X, y, year, fold = z["X"].astype(np.float32), z["y"].astype(int), z["year"].astype(str), z["fold"].astype(str)
+    group = z["group"].astype(str)
     keep = (fold != "test") if drop_locked_test else np.ones(len(y), bool)
     early, late = np.isin(year, ["2015", "2016", "2017"]), year == "2018"
     if shift == "temporal":
-        return X[early & keep], y[early & keep], X[late], y[late], np.full(late.sum(), "DRIAMS-A-2018")
+        tgt = late & (fold == "test") if drop_locked_test else late
+        out = (X[early & keep], y[early & keep], X[tgt], y[tgt], np.full(tgt.sum(), "DRIAMS-A-2018"), group[tgt])
+        return out + (group[early & keep],) if src_groups else out
     xs = np.load(XSITE_DIR / f"{pair}_cross_site.npz", allow_pickle=True)
     Xt, yt, st = xs["X_test"].astype(np.float32), xs["y_test"].astype(int), xs["site_test"].astype(str)
     src = (late if shift == "cross_site" else early) & keep
-    return X[src], y[src], Xt, yt, st
+    out = (X[src], y[src], Xt, yt, st, None)   # DRIAMS-B/C/D have no case IDs
+    return out + (group[src],) if src_groups else out
 
 
-def adapt_eval_split(y, site, frac=0.2, seed=SEED):
+def adapt_eval_split(y, site, groups=None, frac=0.2, seed=SEED):
+    """20% adaptation pool / 80% evaluation part of the target data.
+    With case IDs, whole cases go to one side (StratifiedGroupKFold, one fold = 20%); without, per spectrum."""
     key = np.char.add(site.astype(str), y.astype(str))
-    if np.unique(key, return_counts=True)[1].min() < 2:
+    if np.unique(key, return_counts=True)[1].min() < 5:
         key = y
+    if groups is not None:
+        e, a = next(StratifiedGroupKFold(round(1 / frac), shuffle=True, random_state=seed).split(np.zeros(len(y)), key, groups))
+        assert not set(groups[a]) & set(groups[e])
+        return a, e
     a, e = next(StratifiedShuffleSplit(1, test_size=1 - frac, random_state=seed).split(np.zeros(len(y)), key))
     return a, e
+
+
+def shift_label(shift, case_split, drop_locked_test):
+    """Unit/table label. Old units without a suffix used the per-spectrum adaptation split."""
+    return shift + ("_casesplit" if case_split else "") + ("_nolocked" if drop_locked_test else "")
 
 
 def sample_k(y_pool, k, seed=SEED):
@@ -167,7 +187,7 @@ def score(y, p, site, n_boot):
 
 
 # ----------------------------------------------------------------------------- main loop
-def run(shifts, pairs, models, budgets, n_boot, drop_locked_test, out):
+def run(shifts, pairs, models, budgets, n_boot, drop_locked_test, out, redo=False, target_split="case"):
     params = load_params()
     out.mkdir(parents=True, exist_ok=True)
     (out / "preds").mkdir(exist_ok=True)
@@ -175,18 +195,25 @@ def run(shifts, pairs, models, budgets, n_boot, drop_locked_test, out):
     rows = []
     for shift in shifts:
         for pair in pairs:
-            X_src, y_src, X_t, y_t, s_t = load_shift(pair, shift, drop_locked_test)
-            a, e = adapt_eval_split(y_t, s_t)
+            X_src, y_src, X_t, y_t, s_t, g_t = load_shift(pair, shift, drop_locked_test)
+            case_split = g_t is not None and target_split == "case"
+            label = shift_label(shift, case_split, drop_locked_test)
+            a, e = adapt_eval_split(y_t, s_t, g_t if case_split else None)
             X_pool, y_pool, s_pool, X_ev, y_ev, s_ev = X_t[a], y_t[a], s_t[a], X_t[e], y_t[e], s_t[e]
             Xs_z, Xp_z, Xe_z = zscore_per_site(X_src, X_pool, s_pool, X_ev, s_ev)
-            print(f"\n== {shift} | {pair}: source {len(y_src)} ({y_src.mean():.1%} R), target {len(y_t)} "
+            print(f"\n== {label} | {pair}: source {len(y_src)} ({y_src.mean():.1%} R), target {len(y_t)} "
                   f"({y_t.mean():.1%} R), adapt pool {len(y_pool)}, eval {len(y_ev)}", flush=True)
             for name in models:
+                done = out / "long" / f"{label}_{pair}_{name}.csv"
+                if done.exists() and not redo:   # resume: keep finished units
+                    rows += pd.read_csv(done).to_dict("records")
+                    print(f"   {name:6s} already done, skipped ({done.name})", flush=True)
+                    continue
                 p = params[pair][name]
                 t0 = time.time()
                 base = make_model(name, p).fit(X_src, y_src)
                 preds = {"0_zero_shot|all": proba(base, X_t)}
-                tag = dict(shift=shift, pair=pair, model=name)
+                tag = dict(shift=label, pair=pair, model=name)
                 for r in score(y_t, preds["0_zero_shot|all"], s_t, n_boot):          # shift table: full target set
                     rows.append({**tag, "method": "0_zero_shot", "budget": "-", "eval_set": "full_target", **r})
                 ev = {"0_zero_shot|-": proba(base, X_ev)}
@@ -200,16 +227,86 @@ def run(shifts, pairs, models, budgets, n_boot, drop_locked_test, out):
                     method, b = key.split("|")
                     for r in score(y_ev, pr, s_ev, n_boot):
                         rows.append({**tag, "method": method, "budget": b, "eval_set": "eval80", **r})
-                np.savez_compressed(out / "preds" / f"{shift}_{pair}_{name}.npz", y_full=y_t, site_full=s_t,
+                np.savez_compressed(out / "preds" / f"{label}_{pair}_{name}.npz", y_full=y_t, site_full=s_t,
                                     p_full=preds["0_zero_shot|all"], eval_idx=e, y_eval=y_ev, site_eval=s_ev,
                                     **{k.replace("|", "__").replace("=", "").replace("(", "_").replace(")", ""): v for k, v in ev.items()})
-                z = [r for r in rows if r["shift"] == shift and r["pair"] == pair and r["model"] == name
+                z = [r for r in rows if r["shift"] == label and r["pair"] == pair and r["model"] == name
                      and r["eval_set"] == "full_target" and r["site"] == "pooled"][0]
                 print(f"   {name:6s} zero-shot AUROC {z['auroc']:.3f} [{z.get('auroc_lo', np.nan):.3f}, "
                       f"{z.get('auroc_hi', np.nan):.3f}]  ({time.time() - t0:.0f}s)", flush=True)
-                unit = [r for r in rows if r["shift"] == shift and r["pair"] == pair and r["model"] == name]
-                pd.DataFrame(unit).to_csv(out / "long" / f"{shift}_{pair}_{name}.csv", index=False)
+                unit = [r for r in rows if r["shift"] == label and r["pair"] == pair and r["model"] == name]
+                pd.DataFrame(unit).to_csv(out / "long" / f"{label}_{pair}_{name}.csv", index=False)
     return pd.DataFrame(rows)
+
+
+# ----------------------------------------------------------------------------- RQ (b) x (c): shared model under shift
+def run_shared(shifts, models, n_boot, drop_locked_test, out, redo=False):
+    """One model trained on the source data of all 3 pairs (species/drug one-hot appended, tuned exactly as in
+    amr.rqb), scored zero-shot on each pair's full target set. Compared with the per-pair models in build_tables."""
+    from amr.rqb import PAIRS as RQB_PAIRS, fit_shared, task_features
+    (out / "long").mkdir(parents=True, exist_ok=True)
+    (out / "preds").mkdir(parents=True, exist_ok=True)
+    for shift in shifts:
+        label = shift + ("_nolocked" if drop_locked_test else "")
+        data = {p: load_shift(p, shift, drop_locked_test, src_groups=True) for p in RQB_PAIRS}
+        for name in models:
+            done = out / "long" / f"shared_{label}_{name}.csv"
+            if done.exists() and not redo:
+                print(f"   shared {name:6s} {label}: already done, skipped", flush=True)
+                continue
+            t0 = time.time()
+            Xs = np.vstack([np.hstack([d[0], task_features(p, len(d[1]))]) for p, d in data.items()])
+            ys = np.concatenate([d[1] for d in data.values()])
+            gs = np.concatenate([np.char.add(f"{p}:", d[6]) for p, d in data.items()])   # case IDs for grouped inner tuning
+            model, best, _ = fit_shared(name, Xs, ys, gs)
+            rows, preds = [], {}
+            for p, (_, _, Xt, yt, st, _, _) in data.items():
+                pr = model.predict_proba(np.hstack([Xt, task_features(p, len(yt))]))[:, 1]
+                preds[p] = pr
+                for r in score(yt, pr, st, n_boot):
+                    rows.append({"shift": label, "pair": p, "model": f"shared_{name}", "method": "0_zero_shot",
+                                 "budget": "-", "eval_set": "full_target", "chosen": json.dumps(best), **r})
+            pd.DataFrame(rows).to_csv(done, index=False)
+            np.savez_compressed(out / "preds" / f"shared_{label}_{name}.npz", **{f"p_{p}": v for p, v in preds.items()})
+            msg = " | ".join(f"{r['pair'].split('_')[0][:2]} {r['auroc']:.3f}" for r in rows if r["site"] == "pooled")
+            print(f"   shared {name:6s} {label}: AUROC {msg}  {best}  ({time.time() - t0:.0f}s)", flush=True)
+
+
+def paired_delta_ci(y, p_new, p_ref, n_boot=1000, seed=SEED):
+    """AUROC(new) - AUROC(ref) on the same spectra, with a paired percentile bootstrap CI."""
+    rng = np.random.default_rng(seed)
+    d0 = roc_auc_score(y, p_new) - roc_auc_score(y, p_ref)
+    ds = []
+    for _ in range(n_boot):
+        i = rng.integers(0, len(y), len(y))
+        if len(np.unique(y[i])) == 2:
+            ds.append(roc_auc_score(y[i], p_new[i]) - roc_auc_score(y[i], p_ref[i]))
+    lo, hi = np.quantile(ds, [0.025, 0.975])
+    return d0, lo, hi
+
+
+def shared_vs_perpair_table(out, n_boot=1000):
+    rows = []
+    for f in sorted((out / "preds").glob("shared_*.npz")):
+        label, name = f.stem[len("shared_"):].rsplit("_", 1)
+        shift, nolocked = label.replace("_nolocked", ""), label.endswith("_nolocked")
+        z = np.load(f)
+        for p in PAIRS:
+            cands = [c for c in (out / "preds").glob(f"{shift}*_{p}_{name}.npz")
+                     if c.name.count("_nolocked") == int(nolocked) and not c.name.startswith("shared_")]
+            if not cands or f"p_{p}" not in z.files:
+                continue
+            ref = np.load(cands[0])
+            y = ref["y_full"]
+            d, lo, hi = paired_delta_ci(y, z[f"p_{p}"], ref["p_full"], n_boot)
+            rows.append({"shift": label, "pair": p, "model": name, "n": len(y),
+                         "per-pair AUROC": round(roc_auc_score(y, ref["p_full"]), 3),
+                         "shared AUROC": round(roc_auc_score(y, z[f"p_{p}"]), 3),
+                         "delta (shared - per-pair) [95% CI]": f"{d:+.3f} [{lo:+.3f}, {hi:+.3f}]",
+                         "significant": bool(lo > 0 or hi < 0)})
+    if rows:
+        pd.DataFrame(rows).to_csv(out / "table_shared_vs_perpair.csv", index=False)
+        print(pd.DataFrame(rows).to_string(index=False))
 
 
 def ci(m, lo, hi):
@@ -219,6 +316,8 @@ def ci(m, lo, hi):
 def build_tables(out):
     """Merge every saved unit and write the three RQ (c) tables from the same numbers."""
     d = pd.concat([pd.read_csv(f) for f in sorted((out / "long").glob("*.csv"))], ignore_index=True)
+    d.to_csv(out / "rqc_long_all.csv", index=False)
+    d = d[~d.model.astype(str).str.startswith("shared_")]
     d.to_csv(out / "rqc_long.csv", index=False)
     full = d[d.eval_set == "full_target"].copy()
     full["AUROC [95% CI]"] = [ci(*v) for v in full[["auroc", "auroc_lo", "auroc_hi"]].values]
@@ -245,6 +344,7 @@ def build_tables(out):
     rec.pivot_table(index=["shift", "pair", "method", "budget"], columns="model", values="AUROC [95% CI]",
                     aggfunc="first").to_csv(out / "table_recovery_auroc.csv")
     print(f"tables written to {out} from {len(d)} rows")
+    shared_vs_perpair_table(out)
 
 
 def main():
@@ -257,6 +357,12 @@ def main():
                     help="exclude the locked DRIAMS-A test spectra from every training set")
     ap.add_argument("--out", default=str(ROOT / "results/rqC"))
     ap.add_argument("--tables-only", action="store_true", help="only rebuild the tables from saved units")
+    ap.add_argument("--redo", action="store_true", help="recompute units that are already saved")
+    ap.add_argument("--target-split", choices=["case", "spectrum"], default="case",
+                    help="adaptation/evaluation split of the target data: by case where case IDs exist (DRIAMS-A), "
+                         "or per spectrum (to measure how much a per-spectrum split inflates the recovery results)")
+    ap.add_argument("--shared", action="store_true", help="also run the shared all-pairs model (RQ b under shift)")
+    ap.add_argument("--shared-only", action="store_true", help="only run the shared all-pairs model")
     a = ap.parse_args()
     out = Path(a.out)
     if a.tables_only:
@@ -264,8 +370,13 @@ def main():
     cfg = {**vars(a), "seed": SEED, "budgets": [25, 50, "20pct"], "lgbm_small_min_child_samples": SMALL_LEAF,
            "params_file": str(PARAMS_CSV.relative_to(ROOT))}
     out.mkdir(parents=True, exist_ok=True)
-    (out / "config.json").write_text(json.dumps(cfg, indent=2))
-    run(a.shifts, a.pairs, a.models, (25, 50, None), a.n_boot, a.drop_locked_test, out)
+    tag = "_".join(a.shifts) + ("_nolocked" if a.drop_locked_test else "") + ("_shared" if a.shared or a.shared_only else "") \
+        + ("" if a.target_split == "case" else "_spectrumsplit")
+    (out / f"config_{tag}_{time.strftime('%Y%m%d-%H%M')}.json").write_text(json.dumps(cfg, indent=2))
+    if not a.shared_only:
+        run(a.shifts, a.pairs, a.models, (25, 50, None), a.n_boot, a.drop_locked_test, out, a.redo, a.target_split)
+    if a.shared or a.shared_only:
+        run_shared(a.shifts, a.models, a.n_boot, a.drop_locked_test, out, a.redo)
     build_tables(out)
 
 
