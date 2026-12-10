@@ -34,3 +34,6 @@ poster/*.toc
 
 # OS
 .DS_Store
+
+# Site exports (DRIAMS-B/C/D), hundreds of MB
+data/*.npz
