@@ -11,3 +11,453 @@ year S_aureus_oxacillin         logreg     balanced acc 0.908 (chance 0.333)  ma
 year S_aureus_oxacillin         lgbm       balanced acc 0.865 (chance 0.333)  macro AUROC 0.964  (528s)
 year S_aureus_oxacillin         logreg_tic balanced acc 0.908 (chance 0.333)  macro AUROC 0.979  (4s)
 year E_coli_ceftriaxone         logreg     balanced acc 0.911 (chance 0.333)  macro AUROC 0.980  (6s)
+year E_coli_ceftriaxone         lgbm       balanced acc 0.837 (chance 0.333)  macro AUROC 0.954  (603s)
+year E_coli_ceftriaxone         logreg_tic balanced acc 0.911 (chance 0.333)  macro AUROC 0.980  (6s)
+year K_pneumoniae_ceftriaxone   logreg     balanced acc 0.882 (chance 0.333)  macro AUROC 0.969  (3s)
+year K_pneumoniae_ceftriaxone   lgbm       balanced acc 0.824 (chance 0.333)  macro AUROC 0.947  (409s)
+year K_pneumoniae_ceftriaxone   logreg_tic balanced acc 0.882 (chance 0.333)  macro AUROC 0.969  (3s)
+
+== temporal_casesplit | S_aureus_oxacillin: source 2586 (21.3% R), target 1204 (14.6% R), adapt pool 241, eval 963
+   lgbm   zero-shot AUROC 0.845 [0.808, 0.881]  (89s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+   logreg zero-shot AUROC 0.805 [0.758, 0.848]  (222s)
+   mlp    zero-shot AUROC 0.810 [0.761, 0.851]  (33s)
+
+== temporal_casesplit | E_coli_ceftriaxone: source 3575 (23.2% R), target 1386 (18.5% R), adapt pool 278, eval 1108
+   lgbm   zero-shot AUROC 0.851 [0.819, 0.878]  (94s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+   logreg zero-shot AUROC 0.861 [0.830, 0.888]  (98s)
+   mlp    zero-shot AUROC 0.856 [0.823, 0.882]  (44s)
+
+== temporal_casesplit | K_pneumoniae_ceftriaxone: source 2085 (16.4% R), target 775 (13.9% R), adapt pool 155, eval 620
+   lgbm   zero-shot AUROC 0.793 [0.736, 0.848]  (64s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+   logreg zero-shot AUROC 0.785 [0.728, 0.842]  (78s)
+   mlp    zero-shot AUROC 0.798 [0.738, 0.852]  (29s)
+tables written to /Users/collin/Documents/ML_Health/amr-maldi-tof/results/rqC from 756 rows
+
+== temporal_casesplit_nolocked | S_aureus_oxacillin: source 2090 (21.6% R), target 235 (7.2% R), adapt pool 47, eval 188
+   lgbm   zero-shot AUROC 0.840 [0.712, 0.950]  (62s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+   logreg zero-shot AUROC 0.881 [0.748, 0.986]  (172s)
+   mlp    zero-shot AUROC 0.855 [0.727, 0.961]  (29s)
+
+== temporal_casesplit_nolocked | E_coli_ceftriaxone: source 2837 (22.6% R), target 284 (15.5% R), adapt pool 56, eval 228
+   lgbm   zero-shot AUROC 0.835 [0.747, 0.910]  (79s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+   logreg zero-shot AUROC 0.838 [0.747, 0.915]  (83s)
+   mlp    zero-shot AUROC 0.846 [0.765, 0.914]  (37s)
+
+== temporal_casesplit_nolocked | K_pneumoniae_ceftriaxone: source 1654 (16.3% R), target 177 (13.0% R), adapt pool 35, eval 142
+   lgbm   zero-shot AUROC 0.768 [0.629, 0.887]  (53s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+   logreg zero-shot AUROC 0.768 [0.620, 0.906]  (72s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (500) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (500) reached and the optimization hasn't converged yet.
+  warnings.warn(
+   mlp    zero-shot AUROC 0.750 [0.610, 0.897]  (28s)
+tables written to /Users/collin/Documents/ML_Health/amr-maldi-tof/results/rqC from 837 rows
+S_aureus_oxacillin: 3059 dev spectra, 20.0% resistant; no case in both train and validation; folds match results/weis2022_v2
+E_coli_ceftriaxone: 3939 dev spectra, 21.7% resistant; no case in both train and validation; folds match results/weis2022_v2
+K_pneumoniae_ceftriaxone: 2252 dev spectra, 15.7% resistant; no case in both train and validation; folds match results/weis2022_v2
+  lgbm   fold 0: shared AUROC  S 0.867 | E 0.845 | K 0.777   {'n_estimators': 400}  (280s)
+  lgbm   fold 1: shared AUROC  S 0.933 | E 0.894 | K 0.802   {'n_estimators': 400}  (294s)
+  lgbm   fold 2: shared AUROC  S 0.824 | E 0.871 | K 0.797   {'n_estimators': 400}  (295s)
+  lgbm   fold 3: shared AUROC  S 0.895 | E 0.863 | K 0.780   {'n_estimators': 400}  (297s)
+  lgbm   fold 4: shared AUROC  S 0.873 | E 0.869 | K 0.837   {'n_estimators': 400}  (293s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+  logreg fold 0: shared AUROC  S 0.867 | E 0.806 | K 0.733   {'C': 0.001}  (153s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+  logreg fold 1: shared AUROC  S 0.906 | E 0.840 | K 0.807   {'C': 0.001}  (146s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+  logreg fold 2: shared AUROC  S 0.777 | E 0.783 | K 0.723   {'C': 0.001}  (154s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+  logreg fold 3: shared AUROC  S 0.883 | E 0.813 | K 0.792   {'C': 0.001}  (150s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+  logreg fold 4: shared AUROC  S 0.868 | E 0.794 | K 0.896   {'C': 0.001}  (147s)
+  mlp    fold 0: shared AUROC  S 0.839 | E 0.823 | K 0.718   {'hidden_layer_sizes': (256, 64)}  (58s)
+  mlp    fold 1: shared AUROC  S 0.889 | E 0.864 | K 0.815   {'hidden_layer_sizes': (256, 64)}  (63s)
+  mlp    fold 2: shared AUROC  S 0.825 | E 0.780 | K 0.763   {'hidden_layer_sizes': (256, 64)}  (38s)
+  mlp    fold 3: shared AUROC  S 0.886 | E 0.800 | K 0.773   {'hidden_layer_sizes': (256, 64)}  (62s)
+  mlp    fold 4: shared AUROC  S 0.845 | E 0.778 | K 0.875   {'hidden_layer_sizes': (256, 64)}  (61s)
+
+                                 folds                per-pair source per-pair AUROC   shared AUROC Δ AUROC (shared - per-pair) shared better (folds) per-pair AUPRC   shared AUPRC         Δ AUPRC
+pair                     model                                                                                                                                                                     
+E_coli_ceftriaxone       lgbm        5  weis2022_v2 (nested-CV tuned)  0.864 ± 0.013  0.869 ± 0.017              +0.005 ± 0.010                   3/5  0.753 ± 0.022  0.757 ± 0.010  +0.003 ± 0.014
+                         logreg      5  weis2022_v2 (nested-CV tuned)  0.827 ± 0.020  0.807 ± 0.022              -0.019 ± 0.012                   0/5  0.675 ± 0.035  0.642 ± 0.029  -0.033 ± 0.010
+                         mlp         5  weis2022_v2 (nested-CV tuned)  0.831 ± 0.031  0.809 ± 0.036              -0.022 ± 0.015                   0/5  0.686 ± 0.063  0.656 ± 0.037  -0.030 ± 0.034
+K_pneumoniae_ceftriaxone lgbm        5  weis2022_v2 (nested-CV tuned)  0.805 ± 0.028  0.799 ± 0.024              -0.007 ± 0.018                   2/5  0.655 ± 0.059  0.664 ± 0.042  +0.009 ± 0.023
+                         logreg      5  weis2022_v2 (nested-CV tuned)  0.803 ± 0.049  0.790 ± 0.070              -0.013 ± 0.022                   1/5  0.608 ± 0.107  0.587 ± 0.104  -0.021 ± 0.070
+                         mlp         5  weis2022_v2 (nested-CV tuned)  0.834 ± 0.042  0.789 ± 0.059              -0.045 ± 0.032                   0/5  0.677 ± 0.063  0.597 ± 0.052  -0.081 ± 0.028
+S_aureus_oxacillin       lgbm        5  weis2022_v2 (nested-CV tuned)  0.884 ± 0.036  0.879 ± 0.040              -0.006 ± 0.008                   1/5  0.792 ± 0.052  0.782 ± 0.065  -0.010 ± 0.023
+                         logreg      5  weis2022_v2 (nested-CV tuned)  0.869 ± 0.046  0.860 ± 0.049              -0.009 ± 0.013                   2/5  0.749 ± 0.081  0.717 ± 0.087  -0.031 ± 0.008
+                         mlp         5  weis2022_v2 (nested-CV tuned)  0.889 ± 0.034  0.857 ± 0.029              -0.032 ± 0.020                   0/5  0.786 ± 0.053  0.737 ± 0.035  -0.048 ± 0.041
+   shared lgbm   temporal: AUROC S 0.848 | E 0.849 | K 0.778  {'n_estimators': 400}  (306s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+   shared logreg temporal: AUROC S 0.831 | E 0.854 | K 0.750  {'C': 0.001}  (165s)
+   shared lgbm   cross_site: AUROC S 0.669 | E 0.714 | K 0.614  {'n_estimators': 200}  (113s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+   shared logreg cross_site: AUROC S 0.627 | E 0.652 | K 0.576  {'C': 0.1}  (101s)
+   shared lgbm   combined: AUROC S 0.650 | E 0.743 | K 0.628  {'n_estimators': 400}  (323s)
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/Users/collin/Documents/ML_Health/amr-maldi-tof/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+   shared logreg combined: AUROC S 0.652 | E 0.707 | K 0.595  {'C': 0.001}  (174s)
+tables written to /Users/collin/Documents/ML_Health/amr-maldi-tof/results/rqC from 837 rows
+     shift                     pair  model    n  per-pair AUROC  shared AUROC delta (shared - per-pair) [95% CI]  significant
+  combined       S_aureus_oxacillin   lgbm 1084           0.678         0.650            -0.028 [-0.084, +0.031]        False
+  combined       E_coli_ceftriaxone   lgbm 3123           0.739         0.743            +0.004 [-0.020, +0.028]        False
+  combined K_pneumoniae_ceftriaxone   lgbm 2669           0.665         0.628            -0.037 [-0.071, -0.007]         True
+  combined       S_aureus_oxacillin logreg 1084           0.640         0.652            +0.013 [-0.050, +0.080]        False
+  combined       E_coli_ceftriaxone logreg 3123           0.726         0.707            -0.019 [-0.039, +0.000]        False
+  combined K_pneumoniae_ceftriaxone logreg 2669           0.620         0.595            -0.025 [-0.055, +0.008]        False
+cross_site       S_aureus_oxacillin   lgbm 1084           0.626         0.669            +0.043 [-0.040, +0.135]        False
+cross_site       E_coli_ceftriaxone   lgbm 3123           0.704         0.714            +0.010 [-0.018, +0.036]        False
+cross_site K_pneumoniae_ceftriaxone   lgbm 2669           0.650         0.614            -0.036 [-0.071, +0.002]        False
+cross_site       S_aureus_oxacillin logreg 1084           0.634         0.627            -0.007 [-0.100, +0.089]        False
+cross_site       E_coli_ceftriaxone logreg 3123           0.694         0.652            -0.042 [-0.065, -0.019]         True
+cross_site K_pneumoniae_ceftriaxone logreg 2669           0.628         0.576            -0.052 [-0.092, -0.013]         True
+  temporal       S_aureus_oxacillin   lgbm 1204           0.845         0.848            +0.003 [-0.022, +0.030]        False
+  temporal       E_coli_ceftriaxone   lgbm 1386           0.851         0.849            -0.001 [-0.022, +0.020]        False
+  temporal K_pneumoniae_ceftriaxone   lgbm  775           0.793         0.778            -0.015 [-0.047, +0.018]        False
+  temporal       S_aureus_oxacillin logreg 1204           0.805         0.831            +0.026 [-0.002, +0.056]        False
+  temporal       E_coli_ceftriaxone logreg 1386           0.861         0.854            -0.007 [-0.022, +0.008]        False
+  temporal K_pneumoniae_ceftriaxone logreg  775           0.785         0.750            -0.035 [-0.075, +0.003]        False
+
+Within DRIAMS-A (5-fold, cross-fitted recalibration)
+                     pair  model   method  ece_mean  ece_sd  brier_mean  brier_sd  mean_pred  prevalence
+      S_aureus_oxacillin   lgbm      raw     0.092   0.014       0.094     0.014      0.115       0.200
+      S_aureus_oxacillin   lgbm    platt     0.036   0.014       0.081     0.011      0.200       0.200
+      S_aureus_oxacillin   lgbm isotonic     0.032   0.010       0.081     0.011      0.200       0.200
+      S_aureus_oxacillin logreg      raw     0.083   0.026       0.104     0.019      0.280       0.200
+      S_aureus_oxacillin logreg    platt     0.040   0.012       0.090     0.016      0.200       0.200
+      S_aureus_oxacillin logreg isotonic     0.028   0.012       0.089     0.016      0.200       0.200
+      S_aureus_oxacillin    mlp      raw     0.092   0.023       0.096     0.022      0.187       0.200
+      S_aureus_oxacillin    mlp    platt     0.040   0.004       0.081     0.015      0.201       0.200
+      S_aureus_oxacillin    mlp isotonic     0.034   0.013       0.082     0.015      0.203       0.200
+      E_coli_ceftriaxone   lgbm      raw     0.096   0.013       0.108     0.008      0.130       0.217
+      E_coli_ceftriaxone   lgbm    platt     0.040   0.025       0.098     0.004      0.218       0.217
+      E_coli_ceftriaxone   lgbm isotonic     0.035   0.020       0.097     0.004      0.218       0.217
+      E_coli_ceftriaxone logreg      raw     0.104   0.018       0.131     0.009      0.301       0.217
+      E_coli_ceftriaxone logreg    platt     0.052   0.019       0.116     0.006      0.217       0.217
+      E_coli_ceftriaxone logreg isotonic     0.036   0.011       0.116     0.007      0.217       0.217
+      E_coli_ceftriaxone    mlp      raw     0.133   0.024       0.139     0.021      0.191       0.217
+      E_coli_ceftriaxone    mlp    platt     0.038   0.011       0.112     0.010      0.217       0.217
+      E_coli_ceftriaxone    mlp isotonic     0.036   0.011       0.112     0.010      0.217       0.217
+K_pneumoniae_ceftriaxone   lgbm      raw     0.095   0.015       0.097     0.012      0.064       0.157
+K_pneumoniae_ceftriaxone   lgbm    platt     0.071   0.033       0.091     0.011      0.163       0.157
+K_pneumoniae_ceftriaxone   lgbm isotonic     0.051   0.020       0.088     0.009      0.164       0.157
+K_pneumoniae_ceftriaxone logreg      raw     0.142   0.058       0.124     0.010      0.285       0.157
+K_pneumoniae_ceftriaxone logreg    platt     0.066   0.044       0.100     0.006      0.159       0.157
+K_pneumoniae_ceftriaxone logreg isotonic     0.056   0.032       0.097     0.013      0.157       0.157
+K_pneumoniae_ceftriaxone    mlp      raw     0.057   0.026       0.088     0.008      0.146       0.157
+K_pneumoniae_ceftriaxone    mlp    platt     0.056   0.017       0.088     0.005      0.160       0.157
+K_pneumoniae_ceftriaxone    mlp isotonic     0.045   0.022       0.087     0.004      0.159       0.157
+
+Under shift: ECE on the 80% evaluation part (pooled over sites)
+ method                                                raw  source_platt  target_platt_all  target_platt_k=25  target_platt_k=50
+shift              pair                     model                                                                              
+combined           E_coli_ceftriaxone       lgbm    0.084         0.044             0.016              0.044              0.012
+                                            logreg  0.159         0.070             0.029              0.047              0.026
+                                            mlp     0.232         0.121             0.005              0.015              0.025
+                   K_pneumoniae_ceftriaxone lgbm    0.070         0.023             0.007              0.068              0.036
+                                            logreg  0.165         0.052             0.005              0.010              0.006
+                                            mlp     0.130         0.113             0.010              0.026              0.014
+                   S_aureus_oxacillin       lgbm    0.046         0.125             0.002              0.079              0.032
+                                            logreg  0.318         0.222             0.003              0.036              0.001
+                                            mlp     0.347         0.270             0.003              0.102              0.031
+cross_site         E_coli_ceftriaxone       lgbm    0.118         0.084             0.025              0.253              0.031
+                                            logreg  0.096         0.037             0.023              0.056              0.073
+                                            mlp     0.141         0.066             0.011              0.033              0.018
+                   K_pneumoniae_ceftriaxone lgbm    0.070         0.016             0.006              0.046              0.035
+                                            logreg  0.146         0.037             0.007              0.041              0.021
+                                            mlp     0.067         0.055             0.024              0.014              0.003
+                   S_aureus_oxacillin       lgbm    0.093         0.213             0.005              0.025              0.028
+                                            logreg  0.304         0.183             0.002              0.028              0.051
+                                            mlp     0.310         0.240             0.003              0.026              0.005
+temporal_casesplit E_coli_ceftriaxone       lgbm    0.083         0.030             0.020              0.118              0.036
+                                            logreg  0.131         0.072             0.036              0.096              0.059
+                                            mlp     0.126         0.044             0.036              0.089              0.033
+                   K_pneumoniae_ceftriaxone lgbm    0.084         0.032             0.041              0.050              0.030
+                                            logreg  0.075         0.047             0.063              0.084              0.064
+                                            mlp     0.072         0.060             0.036              0.079              0.027
+                   S_aureus_oxacillin       lgbm    0.084         0.031             0.053              0.047              0.048
+                                            logreg  0.108         0.049             0.034              0.036              0.042
+                                            mlp     0.122         0.059             0.039              0.035              0.065
+
+written to /Users/collin/Documents/ML_Health/amr-maldi-tof/results/calibration
+tables written to /Users/collin/Documents/ML_Health/amr-maldi-tof/results/rqC from 837 rows
+     shift                     pair  model    n  per-pair AUROC  shared AUROC delta (shared - per-pair) [95% CI]  significant
+  combined       S_aureus_oxacillin   lgbm 1084           0.678         0.650            -0.028 [-0.084, +0.031]        False
+  combined       E_coli_ceftriaxone   lgbm 3123           0.739         0.743            +0.004 [-0.020, +0.028]        False
+  combined K_pneumoniae_ceftriaxone   lgbm 2669           0.665         0.628            -0.037 [-0.071, -0.007]         True
+  combined       S_aureus_oxacillin logreg 1084           0.640         0.652            +0.013 [-0.050, +0.080]        False
+  combined       E_coli_ceftriaxone logreg 3123           0.726         0.707            -0.019 [-0.039, +0.000]        False
+  combined K_pneumoniae_ceftriaxone logreg 2669           0.620         0.595            -0.025 [-0.055, +0.008]        False
+cross_site       S_aureus_oxacillin   lgbm 1084           0.626         0.669            +0.043 [-0.040, +0.135]        False
+cross_site       E_coli_ceftriaxone   lgbm 3123           0.704         0.714            +0.010 [-0.018, +0.036]        False
+cross_site K_pneumoniae_ceftriaxone   lgbm 2669           0.650         0.614            -0.036 [-0.071, +0.002]        False
+cross_site       S_aureus_oxacillin logreg 1084           0.634         0.627            -0.007 [-0.100, +0.089]        False
+cross_site       E_coli_ceftriaxone logreg 3123           0.694         0.652            -0.042 [-0.065, -0.019]         True
+cross_site K_pneumoniae_ceftriaxone logreg 2669           0.628         0.576            -0.052 [-0.092, -0.013]         True
+  temporal       S_aureus_oxacillin   lgbm 1204           0.845         0.848            +0.003 [-0.022, +0.030]        False
+  temporal       E_coli_ceftriaxone   lgbm 1386           0.851         0.849            -0.001 [-0.022, +0.020]        False
+  temporal K_pneumoniae_ceftriaxone   lgbm  775           0.793         0.778            -0.015 [-0.047, +0.018]        False
+  temporal       S_aureus_oxacillin logreg 1204           0.805         0.831            +0.026 [-0.002, +0.056]        False
+  temporal       E_coli_ceftriaxone logreg 1386           0.861         0.854            -0.007 [-0.022, +0.008]        False
+  temporal K_pneumoniae_ceftriaxone logreg  775           0.785         0.750            -0.035 [-0.075, +0.003]        False

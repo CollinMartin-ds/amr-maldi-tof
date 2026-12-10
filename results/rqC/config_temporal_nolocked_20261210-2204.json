@@ -1,0 +1,31 @@
+{
+  "shifts": [
+    "temporal"
+  ],
+  "pairs": [
+    "S_aureus_oxacillin",
+    "E_coli_ceftriaxone",
+    "K_pneumoniae_ceftriaxone"
+  ],
+  "models": [
+    "lgbm",
+    "logreg",
+    "mlp"
+  ],
+  "n_boot": 1000,
+  "drop_locked_test": true,
+  "out": "/Users/collin/Documents/ML_Health/amr-maldi-tof/results/rqC",
+  "tables_only": false,
+  "redo": false,
+  "target_split": "case",
+  "shared": false,
+  "shared_only": false,
+  "seed": 0,
+  "budgets": [
+    25,
+    50,
+    "20pct"
+  ],
+  "lgbm_small_min_child_samples": 3,
+  "params_file": "results/weis2022_v2/DRIAMS-A/frozen_params.csv"
+}
