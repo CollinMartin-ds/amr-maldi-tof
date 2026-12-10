@@ -1,0 +1,86 @@
+{
+  "SITE": "A",
+  "N_FOLDS": 5,
+  "SEED": 0,
+  "SPECIFICITY": 0.9,
+  "MAX_DEV_SPECTRA": null,
+  "INNER_FOLDS": 5,
+  "GRIDS": {
+    "prior": [
+      {}
+    ],
+    "logreg": [
+      {
+        "scaler": [
+          "passthrough",
+          "StandardScaler()"
+        ],
+        "model__C": "[1.e-03 1.e-02 1.e-01 1.e+00 1.e+01 1.e+02 1.e+03]",
+        "model__penalty": [
+          "l1",
+          "l2"
+        ]
+      },
+      {
+        "scaler": [
+          "passthrough",
+          "StandardScaler()"
+        ],
+        "model__penalty": [
+          null
+        ]
+      }
+    ],
+    "lightgbm": [
+      {
+        "model__boosting_type": [
+          "gbdt",
+          "dart",
+          "goss"
+        ],
+        "model__n_estimators": [
+          25,
+          50,
+          100,
+          200
+        ],
+        "model__learning_rate": "[1.e-03 1.e-02 1.e-01 1.e+00 1.e+01 1.e+02 1.e+03]"
+      }
+    ],
+    "mlp": [
+      {
+        "scaler": [
+          "passthrough",
+          "StandardScaler()"
+        ],
+        "model__hidden_layer_sizes": [
+          [
+            512,
+            256,
+            128
+          ],
+          [
+            512,
+            128,
+            64
+          ],
+          [
+            256,
+            64
+          ],
+          [
+            256,
+            128
+          ]
+        ],
+        "model__activation": [
+          "relu"
+        ],
+        "model__alpha": [
+          0.0001
+        ]
+      }
+    ]
+  },
+  "protocol": "weis"
+}

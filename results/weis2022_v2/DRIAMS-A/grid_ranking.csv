@@ -1,0 +1,259 @@
+pair,model,setting,mean,count,rank,keep
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 200}",0.8793013840527211,5,1,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 100}",0.872240782572969,5,2,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 200}",0.8708692434950442,5,3,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 200}",0.869360350194388,5,4,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 200}",0.869281986936611,5,5,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 100}",0.8649449990171,5,6,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 50}",0.8621887883195882,5,7,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 100}",0.8614742128936606,5,8,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 100}",0.8601594653898121,5,9,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 200}",0.8571743895434384,5,10,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 200}",0.8571276462263618,5,11,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 50}",0.8500960973105876,5,12,True
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 50}",0.8493866140083404,5,13,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 25}",0.8475318242391779,5,14,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 50}",0.8407683779535512,5,15,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 200}",0.8391607308362307,5,16,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 100}",0.8390773365962229,5,17,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 25}",0.838128316291165,5,18,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 25}",0.8380435092746484,5,19,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 100}",0.8356393868515397,5,20,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 100}",0.8356393868515397,5,21,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 50}",0.8356253606979708,5,22,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 25}",0.8221527718361636,5,23,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 25}",0.8214022394727302,5,24,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 200}",0.8144545940886676,5,25,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 50}",0.805854981449723,5,26,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 50}",0.805854981449723,5,27,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 100}",0.7945709617688262,5,28,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 25}",0.7777015891909237,5,29,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 25}",0.7777015891909237,5,30,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 200}",0.771750488802795,5,31,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 200}",0.771750488802795,5,32,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 50}",0.7689187747396986,5,33,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 25}",0.7594965903971627,5,34,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 100}",0.7506740375164288,5,35,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 100}",0.7506740375164288,5,36,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 200}",0.7387805196810959,5,37,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 50}",0.7349280893116428,5,38,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 50}",0.7349280893116428,5,39,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 100}",0.7298104428266815,5,40,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 25}",0.7253696774953193,5,41,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 25}",0.7253696774953193,5,42,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 50}",0.723050880358598,5,43,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 25}",0.7197451174409304,5,44,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 200}",0.5877786180691763,5,45,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 100}",0.5876592291983468,5,46,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 50}",0.5871054303272218,5,47,False
+E_coli_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 25}",0.5786505033050251,5,48,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8526101778179885,5,1,True
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8517312345351844,5,2,True
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8383408064533947,5,3,True
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.83463932330886,5,4,True
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8323500096837266,5,5,True
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8292000191717583,5,6,True
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8287476580030372,5,7,True
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8278361808400334,5,8,True
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8278261257866006,5,9,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8278261202419104,5,10,False
+E_coli_ceftriaxone,logreg,"{'model__penalty': None, 'scaler': StandardScaler()}",0.8278249393727343,5,11,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8278243439928821,5,12,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8278237573047063,5,13,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8278225696919881,5,14,False
+E_coli_ceftriaxone,logreg,"{'model__penalty': None, 'scaler': 'passthrough'}",0.8193313974436507,5,15,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.8180965576979468,5,16,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.8101751248028686,5,17,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.805846751507351,5,18,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.7608138556355662,5,19,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.7538017309863728,5,20,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.6817574923019865,5,21,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.6544016036466102,5,22,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.6510334175786584,5,23,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.6506862517198633,5,24,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.6506571479754851,5,25,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,26,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.5,5,27,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,28,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,29,False
+E_coli_ceftriaxone,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,30,False
+E_coli_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 64), 'scaler': 'passthrough'}",0.8713173445962326,5,1,True
+E_coli_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 128), 'scaler': 'passthrough'}",0.8703743479007867,5,2,True
+E_coli_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 256, 128), 'scaler': 'passthrough'}",0.8701678050623987,5,3,False
+E_coli_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 128, 64), 'scaler': 'passthrough'}",0.8691480491157939,5,4,False
+E_coli_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 128), 'scaler': StandardScaler()}",0.8564201074090958,5,5,False
+E_coli_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 64), 'scaler': StandardScaler()}",0.8549591465985049,5,6,False
+E_coli_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 128, 64), 'scaler': StandardScaler()}",0.8511801924990591,5,7,False
+E_coli_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 256, 128), 'scaler': StandardScaler()}",0.8470164725194096,5,8,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 200}",0.8240122771428311,5,1,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 200}",0.819291425296566,5,2,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 100}",0.8148826808259575,5,3,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 200}",0.8139967548768133,5,4,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 100}",0.8099866948507277,5,5,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 100}",0.8079955485160705,5,6,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 200}",0.8058372539989456,5,7,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 50}",0.8011476549688012,5,8,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 100}",0.7985257715027538,5,9,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 50}",0.794205887063281,5,10,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 50}",0.7918913237039968,5,11,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 200}",0.7889301692708843,5,12,True
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 200}",0.7866403470951566,5,13,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 50}",0.7833290117446647,5,14,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 100}",0.7830497905350488,5,15,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 200}",0.7830497905350488,5,16,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 50}",0.7815524191046924,5,17,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 25}",0.7799853552208209,5,18,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 25}",0.7777161239199701,5,19,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 25}",0.7771701762330961,5,20,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 25}",0.7742704730875738,5,21,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 25}",0.772626250085436,5,22,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 100}",0.7644627198424235,5,23,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 100}",0.7644627198424235,5,24,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 200}",0.7537264879782398,5,25,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 100}",0.7534510639058565,5,26,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 50}",0.7507216908869359,5,27,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 200}",0.7444687452520479,5,28,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 50}",0.7410797144279624,5,29,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 50}",0.7410797144279624,5,30,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 100}",0.7326890605933368,5,31,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 25}",0.7291869002887625,5,32,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 25}",0.7192179603978899,5,33,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 25}",0.7192179603978899,5,34,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 200}",0.7136662810894266,5,35,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 200}",0.7136662810894266,5,36,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 50}",0.7123719526990788,5,37,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 25}",0.7048853500184802,5,38,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 100}",0.6938920021985875,5,39,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 100}",0.6938920021985875,5,40,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 200}",0.6889789559745942,5,41,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 50}",0.6842007745120575,5,42,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 50}",0.6842007745120575,5,43,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 100}",0.6828285893673953,5,44,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 25}",0.6806431813912495,5,45,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 25}",0.6806431813912495,5,46,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 50}",0.679353897665934,5,47,False
+K_pneumoniae_ceftriaxone,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 25}",0.6789288151522413,5,48,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8380475456652313,5,1,True
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8324482809257379,5,2,True
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.832336563518837,5,3,True
+K_pneumoniae_ceftriaxone,logreg,"{'model__penalty': None, 'scaler': 'passthrough'}",0.8265271235399162,5,4,True
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.826386394377467,5,5,True
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8257961925125041,5,6,True
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8252455186407046,5,7,True
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8252104969846015,5,8,True
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8251708069624731,5,9,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8251685397813624,5,10,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8251685397813624,5,11,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8251638817547168,5,12,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__penalty': None, 'scaler': StandardScaler()}",0.8251638405332422,5,13,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.8243004643633141,5,14,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8227034028096123,5,15,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.814331164566793,5,16,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.8067705955275979,5,17,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.7526494350562876,5,18,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.7509765017731492,5,19,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.7396477548798608,5,20,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.7014474705904504,5,21,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.6854053224624006,5,22,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.6828522022661309,5,23,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.682533791405951,5,24,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.6824943791866326,5,25,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,26,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.5,5,27,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,28,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,29,False
+K_pneumoniae_ceftriaxone,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,30,False
+K_pneumoniae_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 64), 'scaler': 'passthrough'}",0.8699407919496934,5,1,True
+K_pneumoniae_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 128), 'scaler': 'passthrough'}",0.8686551419041784,5,2,True
+K_pneumoniae_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 128, 64), 'scaler': 'passthrough'}",0.8654770200753752,5,3,False
+K_pneumoniae_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 256, 128), 'scaler': 'passthrough'}",0.8617228226953086,5,4,False
+K_pneumoniae_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 128), 'scaler': StandardScaler()}",0.8297856843831395,5,5,False
+K_pneumoniae_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 256, 128), 'scaler': StandardScaler()}",0.8251625777684615,5,6,False
+K_pneumoniae_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 64), 'scaler': StandardScaler()}",0.824377504986846,5,7,False
+K_pneumoniae_ceftriaxone,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 128, 64), 'scaler': StandardScaler()}",0.8231239353159692,5,8,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 200}",0.8935709760536822,5,1,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 200}",0.8879348864931312,5,2,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 100}",0.8867478062951045,5,3,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 100}",0.8831307272952632,5,4,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 200}",0.8830832503237026,5,5,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 50}",0.8772191228141015,5,6,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 100}",0.8743024981011166,5,7,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 50}",0.8720799799626032,5,8,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 200}",0.867368103554597,5,9,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 200}",0.8646281181816573,5,10,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 25}",0.8623954014137969,5,11,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 50}",0.8601767842950716,5,12,True
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 100}",0.8588680259377692,5,13,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 200}",0.8588680259377692,5,14,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 25}",0.8580243167712295,5,15,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 50}",0.8571399719338517,5,16,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 100}",0.8562705821998939,5,17,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 200}",0.8556367437524685,5,18,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.1), 'model__n_estimators': 25}",0.8521340409946212,5,19,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 25}",0.8503454650825469,5,20,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 100}",0.8497379566449836,5,21,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 100}",0.8497379566449836,5,22,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 50}",0.8404289396308107,5,23,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 25}",0.8394820535629248,5,24,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 200}",0.8372778950354738,5,25,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 50}",0.8301762867122351,5,26,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 50}",0.8301762867122351,5,27,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 100}",0.8248545606096334,5,28,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 25}",0.8101465786462775,5,29,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 25}",0.8101465786462775,5,30,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 200}",0.8027837878581211,5,31,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 200}",0.8027837878581211,5,32,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 50}",0.8012790131054388,5,33,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.01), 'model__n_estimators': 25}",0.7911828414028277,5,34,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 100}",0.78397452154052,5,35,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 100}",0.78397452154052,5,36,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 200}",0.7746091673709705,5,37,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 50}",0.7713845256632826,5,38,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 50}",0.7713845256632826,5,39,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 100}",0.7634253396562569,5,40,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'gbdt', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 25}",0.7585107142272381,5,41,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 25}",0.7585107142272381,5,42,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 50}",0.7562114234866918,5,43,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'dart', 'model__learning_rate': np.float64(0.001), 'model__n_estimators': 25}",0.7529504618283615,5,44,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 200}",0.7356496360744831,5,45,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 100}",0.7356207132090389,5,46,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 50}",0.7319141595935295,5,47,False
+S_aureus_oxacillin,lightgbm,"{'model__boosting_type': 'goss', 'model__learning_rate': np.float64(1.0), 'model__n_estimators': 25}",0.7148887861111385,5,48,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8875594223089761,5,1,True
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8869300212423905,5,2,True
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8761704165745003,5,3,True
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8754488195263468,5,4,True
+S_aureus_oxacillin,logreg,"{'model__penalty': None, 'scaler': 'passthrough'}",0.8752248015535489,5,5,True
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.8740961236807678,5,6,True
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8698391983692735,5,7,True
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.869553056433287,5,8,True
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8688094071957675,5,9,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8687905981005818,5,10,False
+S_aureus_oxacillin,logreg,"{'model__penalty': None, 'scaler': StandardScaler()}",0.8687895461334032,5,11,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8687885049005836,5,12,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8687885049005836,5,13,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l2', 'scaler': StandardScaler()}",0.8687885049005836,5,14,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8687864224349442,5,15,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(1000.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.8650250034791951,5,16,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.8630516938889826,5,17,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.8598466876024918,5,18,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(100.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.8171747605087646,5,19,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.80439506758896,5,20,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(10.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.7552125283926541,5,21,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.7317372481333664,5,22,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.7285710489704531,5,23,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.7282297282015286,5,24,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l2', 'scaler': 'passthrough'}",0.7281973346515309,5,25,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,26,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.001), 'model__penalty': 'l1', 'scaler': StandardScaler()}",0.5,5,27,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.01), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,28,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(0.1), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,29,False
+S_aureus_oxacillin,logreg,"{'model__C': np.float64(1.0), 'model__penalty': 'l1', 'scaler': 'passthrough'}",0.5,5,30,False
+S_aureus_oxacillin,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 256, 128), 'scaler': 'passthrough'}",0.9033240327296591,5,1,True
+S_aureus_oxacillin,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 128, 64), 'scaler': 'passthrough'}",0.9030697422448155,5,2,True
+S_aureus_oxacillin,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 64), 'scaler': 'passthrough'}",0.9030048958313097,5,3,False
+S_aureus_oxacillin,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 128), 'scaler': 'passthrough'}",0.9021226546949336,5,4,False
+S_aureus_oxacillin,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 128), 'scaler': StandardScaler()}",0.8890932255960224,5,5,False
+S_aureus_oxacillin,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (256, 64), 'scaler': StandardScaler()}",0.8883689274427284,5,6,False
+S_aureus_oxacillin,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 256, 128), 'scaler': StandardScaler()}",0.884185247590378,5,7,False
+S_aureus_oxacillin,mlp,"{'model__activation': 'relu', 'model__alpha': 0.0001, 'model__hidden_layer_sizes': (512, 128, 64), 'scaler': StandardScaler()}",0.8829984069936758,5,8,False
