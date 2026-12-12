@@ -1,0 +1,67 @@
+
+== combined | S_aureus_oxacillin: source 1840 (10.9% R), target 1084 (5.7% R), adapt pool 216, eval 868
+   lgbm   already done, skipped (combined_S_aureus_oxacillin_lgbm.csv)
+   logreg already done, skipped (combined_S_aureus_oxacillin_logreg.csv)
+   mlp    zero-shot AUROC 0.596 [0.517, 0.671]  (503s)
+
+== combined | E_coli_ceftriaxone: source 2413 (11.3% R), target 3123 (12.6% R), adapt pool 624, eval 2499
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+   lgbm   zero-shot AUROC 0.661 [0.633, 0.694]  (83s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+   logreg zero-shot AUROC 0.666 [0.637, 0.698]  (262s)
+   mlp    zero-shot AUROC 0.653 [0.624, 0.685]  (57s)
+
+== combined | K_pneumoniae_ceftriaxone: source 1513 (8.7% R), target 2669 (7.3% R), adapt pool 533, eval 2136
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+   lgbm   zero-shot AUROC 0.589 [0.549, 0.624]  (41s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+   logreg zero-shot AUROC 0.574 [0.537, 0.614]  (70s)
+   mlp    zero-shot AUROC 0.579 [0.541, 0.620]  (18s)
+tables written to /Users/collin/Documents/ML_Health/amr-maldi-tof/results/v3/rqC from 525 rows
+   shift                     pair  model   n  per-pair AUROC  shared AUROC delta (shared - per-pair) [95% CI]  significant
+temporal       S_aureus_oxacillin   lgbm 881           0.704         0.699            -0.004 [-0.072, +0.056]        False
+temporal       E_coli_ceftriaxone   lgbm 984           0.724         0.739            +0.014 [-0.040, +0.068]        False
+temporal K_pneumoniae_ceftriaxone   lgbm 597           0.567         0.461            -0.106 [-0.272, +0.070]        False
+temporal       S_aureus_oxacillin logreg 881           0.731         0.742            +0.012 [-0.052, +0.078]        False
+temporal       E_coli_ceftriaxone logreg 984           0.772         0.701            -0.071 [-0.118, -0.028]         True
+temporal K_pneumoniae_ceftriaxone logreg 597           0.536         0.527            -0.009 [-0.119, +0.100]        False

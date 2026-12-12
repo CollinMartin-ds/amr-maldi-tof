@@ -135,6 +135,7 @@ Chosen research questions: **(b)** one model per pair vs. a shared model, and
 | RQ (c) tables (`results/v3/rqC/table_*.csv`) | `PYTHONPATH=src python -m amr.rqc --shared` |
 | RQ (b) table (`results/v3/rqB/table_rqb.csv`) | `PYTHONPATH=src python -m amr.rqb` |
 | Shortcut test, calibration (`results/v3/shortcut/`, `results/v3/calibration/`) | `PYTHONPATH=src python -m amr.shortcut`, `python -m amr.calibration` |
+| Peak overlap: resistance vs hospital vs hygiene, m/z 2415, dropping hospital bins (`results/v3/importance/`) | `PYTHONPATH=src python -m amr.importance` |
 | Final test set (`results/weis2022_v3/DRIAMS-A/test_results.csv`), once | `PYTHONPATH=src python -m amr.tune --evaluate-test` |
 | _TBD_  | _TBD_   |
 

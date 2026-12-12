@@ -1,0 +1,22 @@
+{
+  "pairs": [
+    "S_aureus_oxacillin",
+    "E_coli_ceftriaxone",
+    "K_pneumoniae_ceftriaxone"
+  ],
+  "out": "/Users/collin/Documents/ML_Health/amr-maldi-tof/results/v3/importance",
+  "no_ablation": false,
+  "n_boot": 200,
+  "smoke": null,
+  "version": "v3",
+  "top_k": 100,
+  "tolerance_bins": 2,
+  "C_l1": 0.05,
+  "drop_k": [
+    0,
+    50,
+    200,
+    1000
+  ],
+  "seed": 0
+}

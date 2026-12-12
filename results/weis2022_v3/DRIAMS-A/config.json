@@ -52,14 +52,9 @@
     "mlp": [
       {
         "scaler": [
-          "passthrough"
+          "StandardScaler()"
         ],
         "model__hidden_layer_sizes": [
-          [
-            512,
-            256,
-            128
-          ],
           [
             256,
             64

@@ -38,7 +38,9 @@ import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold, StratifiedShuffleSplit
-from sklearn.neural_network import MLPClassifier
+from sklearn.neural_network import MLPClassifier  # noqa: F401
+
+from amr.mlp import MLP64
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -47,7 +49,7 @@ from amr.metrics import bootstrap_ci
 PAIRS = ["S_aureus_oxacillin", "E_coli_ceftriaxone", "K_pneumoniae_ceftriaxone"]
 MODELS = ["lgbm", "logreg", "mlp"]
 SEED = 0
-from amr.config import A_DIR, BASELINE_DIR, PARAMS_CSV, ROOT, VERSION, XSITE_DIR, results_dir  # AMR_VERSION, default v3
+from amr.config import A_DIR, BASELINE_DIR, MLP_MAX_ITER, PARAMS_CSV, ROOT, VERSION, XSITE_DIR, results_dir  # AMR_VERSION, default v3
 EXCLUDE_LOCKED = VERSION != "v2"  # v3: the locked test set is reserved for the final evaluation
 SMALL_LEAF = 3  # min_child_samples for LightGBM on tiny target sets
 
@@ -80,7 +82,7 @@ def make_model(name, p, small=False, seed=SEED):
         lr = LogisticRegression(solver="saga", max_iter=500, class_weight="balanced", random_state=seed,
                                 C=p["C"], penalty=p["penalty"])
         return Pipeline([("scaler", StandardScaler() if p["scaler"] else "passthrough"), ("model", lr)])
-    mlp = MLPClassifier(solver="adam", max_iter=500, random_state=seed, hidden_layer_sizes=p["hidden_layer_sizes"],
+    mlp = MLP64(solver="adam", max_iter=MLP_MAX_ITER, random_state=seed, hidden_layer_sizes=p["hidden_layer_sizes"],
                         activation=p["activation"], alpha=p["alpha"])
     return Pipeline([("scaler", StandardScaler() if p["scaler"] else "passthrough"), ("model", mlp)])
 

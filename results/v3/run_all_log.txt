@@ -1,0 +1,589 @@
+=== run_all_v3 started Sat Dec 12 16:00:42 CET 2026
+=== Sat 16:00:42 START shortcut: python -m amr.shortcut --models logreg logreg_tic
+site S_aureus_oxacillin         logreg     balanced acc 0.983 (chance 0.333)  macro AUROC 0.999  (3s)
+site S_aureus_oxacillin         logreg_tic balanced acc 0.982 (chance 0.333)  macro AUROC 0.999  (4s)
+site E_coli_ceftriaxone         logreg     balanced acc 0.975 (chance 0.250)  macro AUROC 0.998  (8s)
+site E_coli_ceftriaxone         logreg_tic balanced acc 0.975 (chance 0.250)  macro AUROC 0.998  (8s)
+site K_pneumoniae_ceftriaxone   logreg     balanced acc 0.962 (chance 0.250)  macro AUROC 0.999  (7s)
+site K_pneumoniae_ceftriaxone   logreg_tic balanced acc 0.960 (chance 0.250)  macro AUROC 0.999  (9s)
+year S_aureus_oxacillin         logreg     balanced acc 0.905 (chance 0.333)  macro AUROC 0.976  (11s)
+year S_aureus_oxacillin         logreg_tic balanced acc 0.904 (chance 0.333)  macro AUROC 0.976  (10s)
+year E_coli_ceftriaxone         logreg     balanced acc 0.897 (chance 0.333)  macro AUROC 0.975  (14s)
+year E_coli_ceftriaxone         logreg_tic balanced acc 0.898 (chance 0.333)  macro AUROC 0.975  (13s)
+year K_pneumoniae_ceftriaxone   logreg     balanced acc 0.875 (chance 0.333)  macro AUROC 0.967  (7s)
+year K_pneumoniae_ceftriaxone   logreg_tic balanced acc 0.878 (chance 0.333)  macro AUROC 0.967  (8s)
+=== Sat 16:02:28 DONE  shortcut
+=== Sat 16:04:28 START tune (MLP and anything missing): python -m amr.tune
+
+S_aureus_oxacillin: 2721 dev spectra, 1334 groups, 10.1% resistant
+  prior    fold 0: already done, skipped
+  prior    fold 1: already done, skipped
+  prior    fold 2: already done, skipped
+  prior    fold 3: already done, skipped
+  prior    fold 4: already done, skipped
+  logreg   fold 0: already done, skipped
+  logreg   fold 1: already done, skipped
+  logreg   fold 2: already done, skipped
+  logreg   fold 3: already done, skipped
+  logreg   fold 4: already done, skipped
+  lightgbm fold 0: already done, skipped
+  lightgbm fold 1: already done, skipped
+  lightgbm fold 2: already done, skipped
+  lightgbm fold 3: already done, skipped
+  lightgbm fold 4: already done, skipped
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/tune.py", line 298, in <module>
+    main()
+    ~~~~^^
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/tune.py", line 293, in main
+    run(a.pairs, a.models, out, a.n_jobs, a.max_dev, a.grid)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/tune.py", line 186, in run
+    model, best, scores = tune_and_fit(name, X[tr], y[tr], g[tr], SEED + k, n_jobs, grids, inner_folds)
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/tune.py", line 144, in tune_and_fit
+    model = make_pipeline(name).set_params(**setting).fit(X, y)
+  File "/opt/miniconda3/lib/python3.13/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/opt/miniconda3/lib/python3.13/site-packages/sklearn/pipeline.py", line 663, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params["fit"])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/opt/miniconda3/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py", line 849, in fit
+    return self._fit(X, y, sample_weight=sample_weight, incremental=False)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py", line 536, in _fit
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Solver produced non-finite parameter weights. The input data may contain large values and need to be preprocessed.
+=== Sat 16:04:58 FAILED tune (MLP and anything missing) (see results/v3/run_all_log.txt)
+=== Sat 16:04:58 START rqc, 3 shifts in parallel
+    rqc shift 0 FAILED
+    rqc shift 1 FAILED
+    rqc shift 2 FAILED
+=== Sat 16:07:12 START rqc shared model + tables: python -m amr.rqc --quick --shared-only
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+   shared lgbm   temporal: AUROC S 0.699 | E 0.739 | K 0.461  {'n_estimators': 200, 'quick': True}  (52s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+   shared logreg temporal: AUROC S 0.742 | E 0.701 | K 0.527  {'C': 0.01, 'quick': True}  (51s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:173: RuntimeWarning: invalid value encountered in add
+  activations[i + 1] += self.intercepts_[i]
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/neural_network/_stochastic_optimizers.py:275: RuntimeWarning: overflow encountered in square
+  self.beta_2 * v + (1 - self.beta_2) * (grad**2)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:781: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/rqc.py", line 396, in <module>
+    main()
+    ~~~~^^
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/rqc.py", line 391, in main
+    run_shared(a.shifts, a.models, a.n_boot, a.drop_locked_test, out, a.redo)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/rqc.py", line 260, in run_shared
+    model, best, _ = fit_shared(name, Xs, ys, gs)
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/rqb.py", line 127, in fit_shared
+    return scale.fit(X, y), {"hidden_layer_sizes": (256, 64)}, {}
+           ~~~~~~~~~^^^^^^
+  File "/opt/miniconda3/lib/python3.13/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/opt/miniconda3/lib/python3.13/site-packages/sklearn/pipeline.py", line 663, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params["fit"])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/opt/miniconda3/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py", line 849, in fit
+    return self._fit(X, y, sample_weight=sample_weight, incremental=False)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py", line 536, in _fit
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Solver produced non-finite parameter weights. The input data may contain large values and need to be preprocessed.
+=== Sat 16:10:18 FAILED rqc shared model + tables (see results/v3/run_all_log.txt)
+=== Sat 16:10:18 START rqb: python -m amr.rqb --quick
+S_aureus_oxacillin: 2721 dev spectra, 10.1% resistant; no case in both train and validation; folds DO NOT match results/weis2022_v2 -> per-pair models are refitted with frozen v2 hyperparameters
+E_coli_ceftriaxone: 3397 dev spectra, 10.8% resistant; no case in both train and validation; folds match results/weis2022_v2
+K_pneumoniae_ceftriaxone: 2110 dev spectra, 7.7% resistant; no case in both train and validation; folds match results/weis2022_v2
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lgbm   fold 0: shared AUROC  S 0.818 | E 0.606 | K 0.667   {'n_estimators': 200, 'quick': True}  (79s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lgbm   fold 1: shared AUROC  S 0.669 | E 0.801 | K 0.460   {'n_estimators': 200, 'quick': True}  (87s)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/rqb.py", line 245, in <module>
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/rqb.py", line 241, in main
+    if a.tables_only:
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/rqb.py", line 177, in run
+    ytr = np.concatenate([data[p][1][data[p][3][k][0]] for p in PAIRS])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/collin/Documents/ML_Health/amr-maldi-tof/src/amr/rqb.py", line 103, in fit_shared
+    base = dict(class_weight="balanced", learning_rate=0.1, random_state=SEED, verbose=-1, n_jobs=-1,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/site-packages/lightgbm/sklearn.py", line 1560, in fit
+    super().fit(
+    ~~~~~~~~~~~^
+        X,
+        ^^
+    ...<12 lines>...
+        init_model=init_model,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/miniconda3/lib/python3.13/site-packages/lightgbm/sklearn.py", line 1049, in fit
+    self._Booster = train(
+                    ~~~~~^
+        params=params,
+        ^^^^^^^^^^^^^^
+    ...<6 lines>...
+        callbacks=callbacks,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/miniconda3/lib/python3.13/site-packages/lightgbm/engine.py", line 322, in train
+    booster.update(fobj=fobj)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/site-packages/lightgbm/basic.py", line 4155, in update
+    _LIB.LGBM_BoosterUpdateOneIter(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._handle,
+        ^^^^^^^^^^^^^
+        ctypes.byref(is_finished),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+KeyboardInterrupt
+=== run_all_v3 started Sat Dec 12 16:13:18 CET 2026
+=== Sat 16:13:18 START shortcut: python -m amr.shortcut --models logreg logreg_tic
+site S_aureus_oxacillin         logreg     balanced acc 0.983 (chance 0.333)  macro AUROC 0.999  (3s)
+site S_aureus_oxacillin         logreg_tic balanced acc 0.982 (chance 0.333)  macro AUROC 0.999  (3s)
+site E_coli_ceftriaxone         logreg     balanced acc 0.975 (chance 0.250)  macro AUROC 0.998  (7s)
+site E_coli_ceftriaxone         logreg_tic balanced acc 0.975 (chance 0.250)  macro AUROC 0.998  (8s)
+site K_pneumoniae_ceftriaxone   logreg     balanced acc 0.962 (chance 0.250)  macro AUROC 0.999  (6s)
+site K_pneumoniae_ceftriaxone   logreg_tic balanced acc 0.960 (chance 0.250)  macro AUROC 0.999  (8s)
+year S_aureus_oxacillin         logreg     balanced acc 0.905 (chance 0.333)  macro AUROC 0.976  (10s)
+year S_aureus_oxacillin         logreg_tic balanced acc 0.904 (chance 0.333)  macro AUROC 0.976  (10s)
+year E_coli_ceftriaxone         logreg     balanced acc 0.897 (chance 0.333)  macro AUROC 0.975  (15s)
+year E_coli_ceftriaxone         logreg_tic balanced acc 0.898 (chance 0.333)  macro AUROC 0.975  (14s)
+year K_pneumoniae_ceftriaxone   logreg     balanced acc 0.875 (chance 0.333)  macro AUROC 0.967  (8s)
+year K_pneumoniae_ceftriaxone   logreg_tic balanced acc 0.878 (chance 0.333)  macro AUROC 0.967  (8s)
+=== Sat 16:15:04 DONE  shortcut
+=== Sat 16:17:04 START tune (MLP and anything missing): python -m amr.tune
+
+S_aureus_oxacillin: 2721 dev spectra, 1334 groups, 10.1% resistant
+  prior    fold 0: already done, skipped
+  prior    fold 1: already done, skipped
+  prior    fold 2: already done, skipped
+  prior    fold 3: already done, skipped
+  prior    fold 4: already done, skipped
+  logreg   fold 0: already done, skipped
+  logreg   fold 1: already done, skipped
+  logreg   fold 2: already done, skipped
+  logreg   fold 3: already done, skipped
+  logreg   fold 4: already done, skipped
+  lightgbm fold 0: already done, skipped
+  lightgbm fold 1: already done, skipped
+  lightgbm fold 2: already done, skipped
+  lightgbm fold 3: already done, skipped
+  lightgbm fold 4: already done, skipped
+  mlp      fold 0: AUROC 0.824  AUPRC 0.420  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (5s)
+  mlp      fold 1: AUROC 0.674  AUPRC 0.199  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (5s)
+  mlp      fold 2: AUROC 0.702  AUPRC 0.252  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (5s)
+  mlp      fold 3: AUROC 0.808  AUPRC 0.362  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (5s)
+  mlp      fold 4: AUROC 0.830  AUPRC 0.410  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (5s)
+
+E_coli_ceftriaxone: 3397 dev spectra, 1711 groups, 10.8% resistant
+  prior    fold 0: already done, skipped
+  prior    fold 1: already done, skipped
+  prior    fold 2: already done, skipped
+  prior    fold 3: already done, skipped
+  prior    fold 4: already done, skipped
+  logreg   fold 0: already done, skipped
+  logreg   fold 1: already done, skipped
+  logreg   fold 2: already done, skipped
+  logreg   fold 3: already done, skipped
+  logreg   fold 4: already done, skipped
+  lightgbm fold 0: already done, skipped
+  lightgbm fold 1: already done, skipped
+  lightgbm fold 2: already done, skipped
+  lightgbm fold 3: already done, skipped
+  lightgbm fold 4: already done, skipped
+  mlp      fold 0: AUROC 0.579  AUPRC 0.110  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (8s)
+  mlp      fold 1: AUROC 0.752  AUPRC 0.431  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (8s)
+  mlp      fold 2: AUROC 0.702  AUPRC 0.259  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (7s)
+  mlp      fold 3: AUROC 0.730  AUPRC 0.242  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (8s)
+  mlp      fold 4: AUROC 0.637  AUPRC 0.300  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (7s)
+
+K_pneumoniae_ceftriaxone: 2110 dev spectra, 1072 groups, 7.7% resistant
+  prior    fold 0: already done, skipped
+  prior    fold 1: already done, skipped
+  prior    fold 2: already done, skipped
+  prior    fold 3: already done, skipped
+  prior    fold 4: already done, skipped
+  logreg   fold 0: already done, skipped
+  logreg   fold 1: already done, skipped
+  logreg   fold 2: already done, skipped
+  logreg   fold 3: already done, skipped
+  logreg   fold 4: already done, skipped
+  lightgbm fold 0: already done, skipped
+  lightgbm fold 1: already done, skipped
+  lightgbm fold 2: already done, skipped
+  lightgbm fold 3: already done, skipped
+  lightgbm fold 4: already done, skipped
+  mlp      fold 0: AUROC 0.670  AUPRC 0.142  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (4s)
+  mlp      fold 1: AUROC 0.507  AUPRC 0.056  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (4s)
+  mlp      fold 2: AUROC 0.609  AUPRC 0.156  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (4s)
+  mlp      fold 3: AUROC 0.535  AUPRC 0.095  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (5s)
+  mlp      fold 4: AUROC 0.628  AUPRC 0.200  {"activation": "relu", "alpha": 0.0001, "hidden_layer_sizes": [256, 64], "scaler": "StandardScaler"}  (5s)
+                                   auroc         auprc       
+                                    mean    std   mean    std
+pair                     model                               
+S_aureus_oxacillin       prior     0.500  0.000  0.101  0.001
+                         logreg    0.783  0.045  0.359  0.087
+                         lightgbm  0.797  0.030  0.402  0.057
+                         mlp       0.768  0.074  0.328  0.098
+E_coli_ceftriaxone       prior     0.500  0.000  0.107  0.028
+                         logreg    0.727  0.073  0.283  0.103
+                         lightgbm  0.743  0.079  0.337  0.102
+                         mlp       0.680  0.071  0.269  0.115
+K_pneumoniae_ceftriaxone prior     0.500  0.000  0.076  0.017
+                         logreg    0.590  0.070  0.142  0.063
+                         lightgbm  0.590  0.067  0.136  0.068
+                         mlp       0.590  0.067  0.130  0.056
+
+60 folds summarised in /Users/collin/Documents/ML_Health/amr-maldi-tof/results/weis2022_v3/DRIAMS-A
+=== Sat 16:18:32 DONE  tune (MLP and anything missing)
+=== Sat 16:18:32 START rqc, 3 shifts in parallel
+    rqc shift 0 done
+    rqc shift 1 done
+    rqc shift 2 done
+=== Sat 16:35:55 START rqc shared model + tables: python -m amr.rqc --quick --shared-only
+   shared lgbm   temporal: already done, skipped
+   shared logreg temporal: already done, skipped
+   shared mlp    temporal: AUROC S 0.738 | E 0.719 | K 0.585  {'hidden_layer_sizes': (256, 64)}  (17s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+   shared lgbm   cross_site: AUROC S 0.570 | E 0.689 | K 0.488  {'n_estimators': 200, 'quick': True}  (34s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+   shared logreg cross_site: AUROC S 0.610 | E 0.616 | K 0.521  {'C': 0.01, 'quick': True}  (24s)
+   shared mlp    cross_site: AUROC S 0.582 | E 0.653 | K 0.478  {'hidden_layer_sizes': (256, 64)}  (9s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+   shared lgbm   combined: AUROC S 0.566 | E 0.683 | K 0.485  {'n_estimators': 200, 'quick': True}  (67s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+   shared logreg combined: AUROC S 0.592 | E 0.651 | K 0.558  {'C': 0.01, 'quick': True}  (52s)
+   shared mlp    combined: AUROC S 0.635 | E 0.651 | K 0.565  {'hidden_layer_sizes': (256, 64)}  (18s)
+tables written to /Users/collin/Documents/ML_Health/amr-maldi-tof/results/v3/rqC from 525 rows
+     shift                     pair  model    n  per-pair AUROC  shared AUROC delta (shared - per-pair) [95% CI]  significant
+  combined       S_aureus_oxacillin   lgbm 1084           0.619         0.566            -0.052 [-0.110, +0.007]        False
+  combined       E_coli_ceftriaxone   lgbm 3123           0.661         0.683            +0.022 [-0.003, +0.050]        False
+  combined K_pneumoniae_ceftriaxone   lgbm 2669           0.589         0.485            -0.104 [-0.158, -0.049]         True
+  combined       S_aureus_oxacillin logreg 1084           0.567         0.592            +0.026 [-0.051, +0.101]        False
+  combined       E_coli_ceftriaxone logreg 3123           0.666         0.651            -0.015 [-0.040, +0.010]        False
+  combined K_pneumoniae_ceftriaxone logreg 2669           0.574         0.558            -0.017 [-0.062, +0.029]        False
+  combined       S_aureus_oxacillin    mlp 1084           0.596         0.635            +0.039 [-0.023, +0.096]        False
+  combined       E_coli_ceftriaxone    mlp 3123           0.653         0.651            -0.003 [-0.021, +0.018]        False
+  combined K_pneumoniae_ceftriaxone    mlp 2669           0.579         0.565            -0.014 [-0.048, +0.021]        False
+cross_site       S_aureus_oxacillin   lgbm 1084           0.616         0.570            -0.046 [-0.130, +0.039]        False
+cross_site       E_coli_ceftriaxone   lgbm 3123           0.697         0.689            -0.007 [-0.034, +0.020]        False
+cross_site K_pneumoniae_ceftriaxone   lgbm 2669           0.520         0.488            -0.031 [-0.088, +0.031]        False
+cross_site       S_aureus_oxacillin logreg 1084           0.544         0.610            +0.066 [-0.017, +0.148]        False
+cross_site       E_coli_ceftriaxone logreg 3123           0.660         0.616            -0.044 [-0.071, -0.014]         True
+cross_site K_pneumoniae_ceftriaxone logreg 2669           0.480         0.521            +0.041 [-0.006, +0.085]        False
+cross_site       S_aureus_oxacillin    mlp 1084           0.556         0.582            +0.026 [-0.028, +0.082]        False
+cross_site       E_coli_ceftriaxone    mlp 3123           0.647         0.653            +0.006 [-0.015, +0.031]        False
+cross_site K_pneumoniae_ceftriaxone    mlp 2669           0.484         0.478            -0.006 [-0.040, +0.026]        False
+  temporal       S_aureus_oxacillin   lgbm  881           0.704         0.699            -0.004 [-0.072, +0.056]        False
+  temporal       E_coli_ceftriaxone   lgbm  984           0.724         0.739            +0.014 [-0.040, +0.068]        False
+  temporal K_pneumoniae_ceftriaxone   lgbm  597           0.567         0.461            -0.106 [-0.272, +0.070]        False
+  temporal       S_aureus_oxacillin logreg  881           0.731         0.742            +0.012 [-0.052, +0.078]        False
+  temporal       E_coli_ceftriaxone logreg  984           0.772         0.701            -0.071 [-0.118, -0.028]         True
+  temporal K_pneumoniae_ceftriaxone logreg  597           0.536         0.527            -0.009 [-0.119, +0.100]        False
+  temporal       S_aureus_oxacillin    mlp  881           0.736         0.738            +0.002 [-0.037, +0.048]        False
+  temporal       E_coli_ceftriaxone    mlp  984           0.706         0.719            +0.013 [-0.017, +0.045]        False
+  temporal K_pneumoniae_ceftriaxone    mlp  597           0.591         0.585            -0.006 [-0.080, +0.070]        False
+=== Sat 16:40:06 DONE  rqc shared model + tables
+=== Sat 16:40:06 START rqb: python -m amr.rqb --quick
+S_aureus_oxacillin: 2721 dev spectra, 10.1% resistant; no case in both train and validation; folds DO NOT match results/weis2022_v2 -> per-pair models are refitted with frozen v2 hyperparameters
+E_coli_ceftriaxone: 3397 dev spectra, 10.8% resistant; no case in both train and validation; folds match results/weis2022_v2
+K_pneumoniae_ceftriaxone: 2110 dev spectra, 7.7% resistant; no case in both train and validation; folds match results/weis2022_v2
+  lgbm   fold 0: already done, skipped
+  lgbm   fold 1: already done, skipped
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lgbm   fold 2: shared AUROC  S 0.699 | E 0.806 | K 0.469   {'n_estimators': 200, 'quick': True}  (74s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lgbm   fold 3: shared AUROC  S 0.800 | E 0.800 | K 0.490   {'n_estimators': 200, 'quick': True}  (89s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2749: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lgbm   fold 4: shared AUROC  S 0.799 | E 0.654 | K 0.601   {'n_estimators': 200, 'quick': True}  (90s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  logreg fold 0: shared AUROC  S 0.794 | E 0.513 | K 0.685   {'C': 0.01, 'quick': True}  (76s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  logreg fold 1: shared AUROC  S 0.658 | E 0.669 | K 0.473   {'C': 0.01, 'quick': True}  (76s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  logreg fold 2: shared AUROC  S 0.693 | E 0.701 | K 0.445   {'C': 0.01, 'quick': True}  (75s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  logreg fold 3: shared AUROC  S 0.777 | E 0.704 | K 0.516   {'C': 0.01, 'quick': True}  (76s)
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/miniconda3/lib/python3.13/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  logreg fold 4: shared AUROC  S 0.747 | E 0.642 | K 0.545   {'C': 0.01, 'quick': True}  (76s)
+  mlp    fold 0: shared AUROC  S 0.814 | E 0.526 | K 0.684   {'hidden_layer_sizes': (256, 64)}  (27s)
+  mlp    fold 1: shared AUROC  S 0.692 | E 0.705 | K 0.514   {'hidden_layer_sizes': (256, 64)}  (26s)
+  mlp    fold 2: shared AUROC  S 0.686 | E 0.706 | K 0.461   {'hidden_layer_sizes': (256, 64)}  (30s)
+  mlp    fold 3: shared AUROC  S 0.767 | E 0.731 | K 0.559   {'hidden_layer_sizes': (256, 64)}  (29s)
+  mlp    fold 4: shared AUROC  S 0.809 | E 0.640 | K 0.638   {'hidden_layer_sizes': (256, 64)}  (30s)
+
+                                 folds                per-pair source per-pair AUROC   shared AUROC Δ AUROC (shared - per-pair) shared better (folds) per-pair AUPRC   shared AUPRC         Δ AUPRC
+pair                     model                                                                                                                                                                     
+E_coli_ceftriaxone       lgbm        5  weis2022_v2 (nested-CV tuned)  0.743 ± 0.079  0.733 ± 0.096              -0.010 ± 0.023                   1/5  0.337 ± 0.102  0.315 ± 0.100  -0.023 ± 0.028
+                         logreg      5  weis2022_v2 (nested-CV tuned)  0.727 ± 0.073  0.646 ± 0.079              -0.081 ± 0.034                   0/5  0.283 ± 0.103  0.219 ± 0.089  -0.064 ± 0.042
+                         mlp         5  weis2022_v2 (nested-CV tuned)  0.680 ± 0.071  0.662 ± 0.083              -0.018 ± 0.029                   3/5  0.269 ± 0.115  0.244 ± 0.096  -0.024 ± 0.031
+K_pneumoniae_ceftriaxone lgbm        5  weis2022_v2 (nested-CV tuned)  0.590 ± 0.067  0.537 ± 0.092              -0.052 ± 0.094                   1/5  0.136 ± 0.068  0.113 ± 0.069  -0.023 ± 0.029
+                         logreg      5  weis2022_v2 (nested-CV tuned)  0.590 ± 0.070  0.533 ± 0.094              -0.058 ± 0.080                   1/5  0.142 ± 0.063  0.108 ± 0.047  -0.034 ± 0.079
+                         mlp         5  weis2022_v2 (nested-CV tuned)  0.590 ± 0.067  0.571 ± 0.090              -0.019 ± 0.072                   4/5  0.130 ± 0.056  0.130 ± 0.066  +0.001 ± 0.054
+S_aureus_oxacillin       lgbm        5         refit_frozen_v2_params  0.784 ± 0.066  0.757 ± 0.068              -0.027 ± 0.028                   1/5  0.400 ± 0.070  0.323 ± 0.063  -0.077 ± 0.041
+                         logreg      5         refit_frozen_v2_params  0.788 ± 0.070  0.734 ± 0.057              -0.054 ± 0.021                   0/5  0.352 ± 0.102  0.287 ± 0.074  -0.065 ± 0.037
+                         mlp         5         refit_frozen_v2_params  0.768 ± 0.074  0.754 ± 0.062              -0.014 ± 0.022                   1/5  0.328 ± 0.098  0.324 ± 0.083  -0.005 ± 0.024
+=== Sat 16:53:02 DONE  rqb
+=== Sat 16:53:02 START importance: python -m amr.importance
+
+== S_aureus_oxacillin
+   S_aureus_oxacillin fold 0: resistance models fitted (11s)
+   S_aureus_oxacillin fold 1: resistance models fitted (23s)
+   S_aureus_oxacillin fold 2: resistance models fitted (34s)
+   S_aureus_oxacillin fold 3: resistance models fitted (45s)
+   S_aureus_oxacillin fold 4: resistance models fitted (56s)
+   S_aureus_oxacillin: importances done, CV AUROC LightGBM 0.771, L1-LogReg 0.768 (91s)
+   S_aureus_oxacillin drop    0 none         : A->B/C/D 0.616 [0.550, 0.686]  within A 0.771
+   S_aureus_oxacillin drop   50 hospital bins: A->B/C/D 0.610 [0.536, 0.679]  within A 0.782
+   S_aureus_oxacillin drop   50 random bins  : A->B/C/D 0.580 [0.495, 0.663]  within A nan
+   S_aureus_oxacillin drop  200 hospital bins: A->B/C/D 0.615 [0.535, 0.685]  within A 0.787
+   S_aureus_oxacillin drop  200 random bins  : A->B/C/D 0.572 [0.481, 0.643]  within A nan
+   S_aureus_oxacillin drop 1000 hospital bins: A->B/C/D 0.617 [0.540, 0.685]  within A 0.780
+   S_aureus_oxacillin drop 1000 random bins  : A->B/C/D 0.615 [0.549, 0.677]  within A nan
+
+== E_coli_ceftriaxone
+   E_coli_ceftriaxone fold 0: resistance models fitted (11s)
+   E_coli_ceftriaxone fold 1: resistance models fitted (22s)
+   E_coli_ceftriaxone fold 2: resistance models fitted (33s)
+   E_coli_ceftriaxone fold 3: resistance models fitted (44s)
+   E_coli_ceftriaxone fold 4: resistance models fitted (55s)
+   E_coli_ceftriaxone: importances done, CV AUROC LightGBM 0.748, L1-LogReg 0.753 (101s)
+   E_coli_ceftriaxone drop    0 none         : A->B/C/D 0.697 [0.667, 0.728]  within A 0.748
+   E_coli_ceftriaxone drop   50 hospital bins: A->B/C/D 0.689 [0.660, 0.719]  within A 0.737
+   E_coli_ceftriaxone drop   50 random bins  : A->B/C/D 0.691 [0.665, 0.720]  within A nan
+   E_coli_ceftriaxone drop  200 hospital bins: A->B/C/D 0.680 [0.649, 0.712]  within A 0.744
+   E_coli_ceftriaxone drop  200 random bins  : A->B/C/D 0.702 [0.674, 0.729]  within A nan
+   E_coli_ceftriaxone drop 1000 hospital bins: A->B/C/D 0.682 [0.654, 0.709]  within A 0.750
+   E_coli_ceftriaxone drop 1000 random bins  : A->B/C/D 0.690 [0.658, 0.723]  within A nan
+
+== K_pneumoniae_ceftriaxone
+   K_pneumoniae_ceftriaxone fold 0: resistance models fitted (7s)
+   K_pneumoniae_ceftriaxone fold 1: resistance models fitted (15s)
+   K_pneumoniae_ceftriaxone fold 2: resistance models fitted (22s)
+   K_pneumoniae_ceftriaxone fold 3: resistance models fitted (30s)
+   K_pneumoniae_ceftriaxone fold 4: resistance models fitted (37s)
+   K_pneumoniae_ceftriaxone: importances done, CV AUROC LightGBM 0.610, L1-LogReg 0.580 (71s)
+   K_pneumoniae_ceftriaxone drop    0 none         : A->B/C/D 0.520 [0.472, 0.559]  within A 0.610
+   K_pneumoniae_ceftriaxone drop   50 hospital bins: A->B/C/D 0.513 [0.465, 0.553]  within A 0.597
+   K_pneumoniae_ceftriaxone drop   50 random bins  : A->B/C/D 0.510 [0.465, 0.555]  within A nan
+   K_pneumoniae_ceftriaxone drop  200 hospital bins: A->B/C/D 0.494 [0.454, 0.534]  within A 0.618
+   K_pneumoniae_ceftriaxone drop  200 random bins  : A->B/C/D 0.499 [0.460, 0.539]  within A nan
+   K_pneumoniae_ceftriaxone drop 1000 hospital bins: A->B/C/D 0.515 [0.471, 0.553]  within A 0.576
+   K_pneumoniae_ceftriaxone drop 1000 random bins  : A->B/C/D 0.530 [0.486, 0.574]  within A nan
+
+Overlap of the top resistance bins with hospital / hygiene bins
+                     pair resistance_model compared_with  n_top_resistance_bins  overlap  chance  chance_95  p_value  spearman_peak_bins
+      S_aureus_oxacillin        lgbm_shap      hospital                    100     0.07   0.142       0.21    0.977              -0.032
+      S_aureus_oxacillin        lgbm_shap       hygiene                    100     0.09   0.142       0.21    0.934               0.050
+      S_aureus_oxacillin          l1_coef      hospital                    100     0.06   0.119       0.18    0.985              -0.005
+      S_aureus_oxacillin          l1_coef       hygiene                    100     0.12   0.119       0.18    0.532               0.008
+      E_coli_ceftriaxone        lgbm_shap      hospital                    100     0.04   0.066       0.12    0.823              -0.117
+      E_coli_ceftriaxone        lgbm_shap       hygiene                    100     0.03   0.066       0.12    0.904               0.063
+      E_coli_ceftriaxone          l1_coef      hospital                    100     0.04   0.054       0.10    0.769              -0.061
+      E_coli_ceftriaxone          l1_coef       hygiene                    100     0.07   0.054       0.10    0.321               0.011
+K_pneumoniae_ceftriaxone        lgbm_shap      hospital                    100     0.02   0.069       0.12    0.995              -0.058
+K_pneumoniae_ceftriaxone        lgbm_shap       hygiene                    100     0.06   0.069       0.12    0.665              -0.010
+K_pneumoniae_ceftriaxone          l1_coef      hospital                    100     0.02   0.064       0.10    0.991              -0.052
+K_pneumoniae_ceftriaxone          l1_coef       hygiene                    100     0.04   0.064       0.10    0.897              -0.007
+
+Stability across the 5 folds
+                     pair resistance_model  top_bins_shared_between_folds  cv_auroc  l1_nonzero_bins
+      S_aureus_oxacillin        lgbm_shap                          0.522     0.771              NaN
+      S_aureus_oxacillin          l1_coef                          0.484     0.768            331.0
+      E_coli_ceftriaxone        lgbm_shap                          0.490     0.748              NaN
+      E_coli_ceftriaxone          l1_coef                          0.492     0.753            436.0
+K_pneumoniae_ceftriaxone        lgbm_shap                          0.336     0.610              NaN
+K_pneumoniae_ceftriaxone          l1_coef                          0.374     0.580            302.0
+
+Rank of m/z 2415 (S. aureus)
+               pair    importance  rank_of_mz_2415   of
+S_aureus_oxacillin     lgbm_shap              111 6000
+S_aureus_oxacillin       l1_coef               42 6000
+S_aureus_oxacillin hospital_shap              293 6000
+S_aureus_oxacillin  hygiene_shap               25 6000
+
+Dropping hospital bins
+                     pair       dropped    k  cross_site_auroc  cross_site_lo  cross_site_hi  within_A_cv_auroc
+      S_aureus_oxacillin          none    0             0.616          0.550          0.686              0.771
+      S_aureus_oxacillin hospital bins   50             0.610          0.536          0.679              0.782
+      S_aureus_oxacillin   random bins   50             0.580          0.495          0.663                NaN
+      S_aureus_oxacillin hospital bins  200             0.615          0.535          0.685              0.787
+      S_aureus_oxacillin   random bins  200             0.572          0.481          0.643                NaN
+      S_aureus_oxacillin hospital bins 1000             0.617          0.540          0.685              0.780
+      S_aureus_oxacillin   random bins 1000             0.615          0.549          0.677                NaN
+      E_coli_ceftriaxone          none    0             0.697          0.667          0.728              0.748
+      E_coli_ceftriaxone hospital bins   50             0.689          0.660          0.719              0.737
+      E_coli_ceftriaxone   random bins   50             0.691          0.665          0.720                NaN
+      E_coli_ceftriaxone hospital bins  200             0.680          0.649          0.712              0.744
+      E_coli_ceftriaxone   random bins  200             0.702          0.674          0.729                NaN
+      E_coli_ceftriaxone hospital bins 1000             0.682          0.654          0.709              0.750
+      E_coli_ceftriaxone   random bins 1000             0.690          0.658          0.723                NaN
+K_pneumoniae_ceftriaxone          none    0             0.520          0.472          0.559              0.610
+K_pneumoniae_ceftriaxone hospital bins   50             0.513          0.465          0.553              0.597
+K_pneumoniae_ceftriaxone   random bins   50             0.510          0.465          0.555                NaN
+K_pneumoniae_ceftriaxone hospital bins  200             0.494          0.454          0.534              0.618
+K_pneumoniae_ceftriaxone   random bins  200             0.499          0.460          0.539                NaN
+K_pneumoniae_ceftriaxone hospital bins 1000             0.515          0.471          0.553              0.576
+K_pneumoniae_ceftriaxone   random bins 1000             0.530          0.486          0.574                NaN
+
+written to /Users/collin/Documents/ML_Health/amr-maldi-tof/results/v3/importance
+=== Sat 17:06:56 DONE  importance
+=== Sat 17:06:56 START calibration: python -m amr.calibration
+
+Within DRIAMS-A (5-fold, cross-fitted recalibration)
+                     pair  model   method  ece_mean  ece_sd  brier_mean  brier_sd  mean_pred  prevalence
+      S_aureus_oxacillin   lgbm      raw     0.087   0.021       0.092     0.012      0.020       0.104
+      S_aureus_oxacillin   lgbm    platt     0.080   0.076       0.092     0.015      0.121       0.104
+      S_aureus_oxacillin   lgbm isotonic     0.078   0.073       0.092     0.015      0.127       0.104
+      S_aureus_oxacillin logreg      raw     0.211   0.106       0.149     0.050      0.312       0.101
+      S_aureus_oxacillin logreg    platt     0.046   0.021       0.081     0.004      0.102       0.101
+      S_aureus_oxacillin logreg isotonic     0.041   0.016       0.082     0.006      0.103       0.101
+      S_aureus_oxacillin    mlp      raw     0.088   0.027       0.092     0.026      0.032       0.100
+      S_aureus_oxacillin    mlp    platt     0.040   0.011       0.081     0.019      0.101       0.100
+      S_aureus_oxacillin    mlp isotonic     0.038   0.013       0.082     0.019      0.101       0.100
+      E_coli_ceftriaxone   lgbm      raw     0.088   0.024       0.093     0.022      0.030       0.107
+      E_coli_ceftriaxone   lgbm    platt     0.040   0.016       0.085     0.018      0.108       0.107
+      E_coli_ceftriaxone   lgbm isotonic     0.038   0.018       0.086     0.018      0.108       0.107
+      E_coli_ceftriaxone logreg      raw     0.111   0.022       0.120     0.015      0.208       0.107
+      E_coli_ceftriaxone logreg    platt     0.037   0.012       0.088     0.019      0.107       0.107
+      E_coli_ceftriaxone logreg isotonic     0.033   0.015       0.088     0.018      0.107       0.107
+      E_coli_ceftriaxone    mlp      raw     0.096   0.021       0.100     0.021      0.039       0.107
+      E_coli_ceftriaxone    mlp    platt     0.034   0.016       0.091     0.019      0.108       0.107
+      E_coli_ceftriaxone    mlp isotonic     0.035   0.011       0.090     0.019      0.108       0.107
+K_pneumoniae_ceftriaxone   lgbm      raw     0.075   0.017       0.076     0.016      0.003       0.076
+K_pneumoniae_ceftriaxone   lgbm    platt     0.030   0.013       0.071     0.014      0.076       0.076
+K_pneumoniae_ceftriaxone   lgbm isotonic     0.033   0.023       0.072     0.014      0.073       0.076
+K_pneumoniae_ceftriaxone logreg      raw     0.127   0.031       0.108     0.007      0.190       0.076
+K_pneumoniae_ceftriaxone logreg    platt     0.023   0.015       0.070     0.014      0.076       0.076
+K_pneumoniae_ceftriaxone logreg isotonic     0.026   0.012       0.073     0.013      0.078       0.076
+K_pneumoniae_ceftriaxone    mlp      raw     0.075   0.019       0.076     0.016      0.011       0.076
+K_pneumoniae_ceftriaxone    mlp    platt     0.022   0.008       0.070     0.013      0.077       0.076
+K_pneumoniae_ceftriaxone    mlp isotonic     0.021   0.008       0.071     0.013      0.077       0.076
+
+Under shift: ECE on the 80% evaluation part (pooled over sites)
+ method                                                raw  source_platt  target_platt_all  target_platt_k=25  target_platt_k=50
+shift              pair                     model                                                                              
+combined           E_coli_ceftriaxone       lgbm    0.101         0.024             0.021              0.034              0.026
+                                            logreg  0.144         0.033             0.013              0.006              0.006
+                                            mlp     0.117         0.023             0.017              0.026              0.016
+                   K_pneumoniae_ceftriaxone lgbm    0.072         0.010             0.004              0.008              0.032
+                                            logreg  0.119         0.007             0.006              0.036              0.024
+                                            mlp     0.073         0.011             0.001              0.028              0.006
+                   S_aureus_oxacillin       lgbm    0.048         0.067             0.007              0.028              0.001
+                                            logreg  0.647         0.294             0.001              0.018              0.045
+                                            mlp     0.079         0.087             0.003              0.117              0.006
+cross_site         E_coli_ceftriaxone       lgbm    0.115         0.036             0.026              0.156              0.016
+                                            logreg  0.095         0.044             0.022              0.053              0.006
+                                            mlp     0.118         0.055             0.008              0.021              0.009
+                   K_pneumoniae_ceftriaxone lgbm    0.073         0.001             0.003              0.007              0.007
+                                            logreg  0.089         0.003             0.000              0.006              0.038
+                                            mlp     0.073         0.023             0.002              0.009              0.029
+                   S_aureus_oxacillin       lgbm    0.042         0.111             0.002              0.013              0.007
+                                            logreg  0.282         0.048             0.002              0.048              0.004
+                                            mlp     0.064         0.045             0.004              0.028              0.002
+temporal_casesplit E_coli_ceftriaxone       lgbm    0.072         0.058             0.038              0.076              0.084
+                                            logreg  0.148         0.047             0.022              0.057              0.056
+                                            mlp     0.091         0.022             0.009              0.022              0.052
+                   K_pneumoniae_ceftriaxone lgbm    0.047         0.037             0.010              0.028              0.018
+                                            logreg  0.062         0.019             0.016              0.029              0.013
+                                            mlp     0.051         0.018             0.040              0.046              0.060
+                   S_aureus_oxacillin       lgbm    0.082         0.037             0.078              0.075              0.060
+                                            logreg  0.459         0.118             0.078              0.040              0.058
+                                            mlp     0.081         0.016             0.076              0.022              0.058
+
+written to /Users/collin/Documents/ML_Health/amr-maldi-tof/results/v3/calibration
+=== Sat 17:06:59 DONE  calibration
+=== run_all_v3 finished Sat Dec 12 17:06:59 CET 2026
+all steps OK

@@ -35,7 +35,9 @@ import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import GroupShuffleSplit, StratifiedGroupKFold
-from sklearn.neural_network import MLPClassifier
+from sklearn.neural_network import MLPClassifier  # noqa: F401
+
+from amr.mlp import MLP64
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -43,7 +45,7 @@ PAIRS = ["S_aureus_oxacillin", "E_coli_ceftriaxone", "K_pneumoniae_ceftriaxone"]
 SPECIES = {"S_aureus_oxacillin": 0, "E_coli_ceftriaxone": 1, "K_pneumoniae_ceftriaxone": 2}
 DRUG = {"S_aureus_oxacillin": 0, "E_coli_ceftriaxone": 1, "K_pneumoniae_ceftriaxone": 1}
 N_FOLDS, SEED = 5, 0
-from amr.config import A_DIR, ROOT, results_dir  # AMR_VERSION, default v3
+from amr.config import A_DIR, MLP_MAX_ITER, ROOT, VERSION, results_dir  # AMR_VERSION, default v3
 from amr.config import BASELINE_DIR as V2_DIR  # tuned per-pair baselines of the active version (name kept from v2)
 V2_NAME = {"lgbm": "lightgbm", "logreg": "logreg", "mlp": "mlp"}
 
@@ -121,8 +123,9 @@ def fit_shared(name, X, y, g):
         best = max(scores, key=scores.get)
         return make(best).fit(X, y), {"C": best}, scores
     # mlp: fixed architecture; scale only the 5 task columns so they are on the bins' scale
-    scale = Pipeline([("scaler", _TaskScaler()), ("model", MLPClassifier(
-        hidden_layer_sizes=(256, 64), alpha=1e-4, max_iter=500, random_state=SEED))])
+    # v3: standardise all inputs, as the v3 per-pair MLP does (unscaled MLPs diverged); v2: bins left as they are
+    scale = Pipeline([("scaler", StandardScaler() if VERSION != "v2" else _TaskScaler()), ("model", MLP64(
+        hidden_layer_sizes=(256, 64), alpha=1e-4, max_iter=MLP_MAX_ITER, random_state=SEED))])
     return scale.fit(X, y), {"hidden_layer_sizes": (256, 64)}, {}
 
 

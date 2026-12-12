@@ -1,0 +1,19 @@
+pair,model,shift,DRIAMS-B,DRIAMS-C,DRIAMS-D,DRIAMS-B n_resistant,DRIAMS-C n_resistant,DRIAMS-D n_resistant
+E_coli_ceftriaxone,lgbm,combined,"0.801 [0.714, 0.862]","0.650 [0.598, 0.703]","0.649 [0.607, 0.697]",45.0,151.0,198.0
+E_coli_ceftriaxone,lgbm,cross_site,"0.769 [0.686, 0.841]","0.663 [0.609, 0.708]","0.693 [0.656, 0.730]",45.0,151.0,198.0
+E_coli_ceftriaxone,logreg,combined,"0.787 [0.702, 0.859]","0.603 [0.547, 0.655]","0.675 [0.631, 0.717]",45.0,151.0,198.0
+E_coli_ceftriaxone,logreg,cross_site,"0.676 [0.580, 0.763]","0.627 [0.571, 0.683]","0.650 [0.610, 0.693]",45.0,151.0,198.0
+E_coli_ceftriaxone,mlp,combined,"0.714 [0.606, 0.791]","0.600 [0.540, 0.642]","0.662 [0.620, 0.702]",45.0,151.0,198.0
+E_coli_ceftriaxone,mlp,cross_site,"0.724 [0.626, 0.803]","0.618 [0.564, 0.674]","0.623 [0.579, 0.673]",45.0,151.0,198.0
+K_pneumoniae_ceftriaxone,lgbm,combined,"0.443 [0.317, 0.549]","0.569 [0.492, 0.637]","0.594 [0.545, 0.639]",18.0,55.0,123.0
+K_pneumoniae_ceftriaxone,lgbm,cross_site,"0.539 [0.353, 0.677]","0.519 [0.415, 0.598]","0.529 [0.476, 0.590]",18.0,55.0,123.0
+K_pneumoniae_ceftriaxone,logreg,combined,"0.415 [0.289, 0.550]","0.688 [0.610, 0.757]","0.544 [0.505, 0.587]",18.0,55.0,123.0
+K_pneumoniae_ceftriaxone,logreg,cross_site,"0.398 [0.294, 0.526]","0.520 [0.426, 0.607]","0.521 [0.476, 0.576]",18.0,55.0,123.0
+K_pneumoniae_ceftriaxone,mlp,combined,"0.456 [0.330, 0.617]","0.665 [0.584, 0.738]","0.567 [0.517, 0.612]",18.0,55.0,123.0
+K_pneumoniae_ceftriaxone,mlp,cross_site,"0.497 [0.376, 0.644]","0.495 [0.404, 0.582]","0.505 [0.456, 0.554]",18.0,55.0,123.0
+S_aureus_oxacillin,lgbm,combined,"0.616 [0.487, 0.735]","0.622 [0.514, 0.714]",,21.0,41.0,
+S_aureus_oxacillin,lgbm,cross_site,"0.637 [0.511, 0.754]","0.608 [0.501, 0.713]",,21.0,41.0,
+S_aureus_oxacillin,logreg,combined,"0.603 [0.482, 0.722]","0.560 [0.457, 0.679]",,21.0,41.0,
+S_aureus_oxacillin,logreg,cross_site,"0.547 [0.441, 0.662]","0.545 [0.447, 0.651]",,21.0,41.0,
+S_aureus_oxacillin,mlp,combined,"0.740 [0.648, 0.839]","0.526 [0.436, 0.627]",,21.0,41.0,
+S_aureus_oxacillin,mlp,cross_site,"0.592 [0.445, 0.734]","0.544 [0.460, 0.628]",,21.0,41.0,

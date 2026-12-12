@@ -22,6 +22,10 @@ XSITE_DIR = ROOT / "data"  # *_cross_site.npz with the DRIAMS-B/C/D 2018 test se
 BASELINE_DIR = ROOT / "results" / f"weis2022_{VERSION}" / "DRIAMS-A"
 PARAMS_CSV = BASELINE_DIR / "frozen_params.csv"
 
+# MLP training length. v2 used scikit-learn's 500 epochs, which on unscaled spectra means ~45+ min per tuning fold
+# on a laptop. v3 uses 200 (override with AMR_MLP_MAX_ITER). Used by amr.tune, amr.rqc and amr.rqb alike.
+MLP_MAX_ITER = int(os.environ.get("AMR_MLP_MAX_ITER", 500 if VERSION == "v2" else 200))
+
 
 def results_dir(name):
     """results/<name> for v2 (where the old outputs are), results/v3/<name> for v3."""

@@ -1,0 +1,4 @@
+shift,pair,model,method,budget,eval_set,chosen,site,n,n_pos,prevalence,auroc,auprc,auroc_lo,auroc_hi,auprc_lo,auprc_hi
+temporal,S_aureus_oxacillin,shared_lgbm,0_zero_shot,-,full_target,"{""n_estimators"": 200, ""quick"": true}",pooled,881,74,0.08399545970488081,0.6992699018721323,0.21615997713700016,0.6347046891685665,0.753939588715943,0.14249707260840894,0.31003066454314815
+temporal,E_coli_ceftriaxone,shared_lgbm,0_zero_shot,-,full_target,"{""n_estimators"": 200, ""quick"": true}",pooled,984,94,0.09552845528455285,0.7386445135070523,0.31835491631008844,0.6817236672226161,0.8012622811516125,0.22216649962573917,0.4336349922888911
+temporal,K_pneumoniae_ceftriaxone,shared_lgbm,0_zero_shot,-,full_target,"{""n_estimators"": 200, ""quick"": true}",pooled,597,30,0.05025125628140704,0.46114050558495007,0.05667984734129572,0.3532709369104136,0.5563714571682766,0.03291289237232461,0.1138862351564921

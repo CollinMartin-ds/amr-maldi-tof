@@ -1,0 +1,7 @@
+pair,resistance_model,top_bins_shared_between_folds,cv_auroc,l1_nonzero_bins
+S_aureus_oxacillin,lgbm_shap,0.522,0.7711140410274461,
+S_aureus_oxacillin,l1_coef,0.484,0.7684398294947783,331.0
+E_coli_ceftriaxone,lgbm_shap,0.49000000000000005,0.7476396002689873,
+E_coli_ceftriaxone,l1_coef,0.4920000000000001,0.7529156818521904,436.0
+K_pneumoniae_ceftriaxone,lgbm_shap,0.33599999999999997,0.6101287803888762,
+K_pneumoniae_ceftriaxone,l1_coef,0.374,0.5795846325449338,302.0

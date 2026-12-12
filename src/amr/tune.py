@@ -36,11 +36,13 @@ from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score, roc_curve
 from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
-from sklearn.neural_network import MLPClassifier
+from sklearn.neural_network import MLPClassifier  # noqa: F401
+
+from amr.mlp import MLP64
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from amr.config import A_DIR, BASELINE_DIR, ROOT, VERSION
+from amr.config import A_DIR, BASELINE_DIR, MLP_MAX_ITER, ROOT, VERSION
 
 warnings.filterwarnings("ignore")
 PAIRS = ["S_aureus_oxacillin", "E_coli_ceftriaxone", "K_pneumoniae_ceftriaxone"]
@@ -48,15 +50,17 @@ N_FOLDS, INNER_FOLDS, SEED, SPECIFICITY = 5, 5, 0, 0.90
 SCALERS = ["passthrough", StandardScaler()]
 # Small grid (default): only the region every earlier search ended in. In v2 (and the v3 folds run with the full
 # grid) LightGBM always chose learning_rate 0.1 with 200 trees, LogReg a scaled model with C 0.001-0.1 or no
-# penalty, and the MLP one of two shapes without scaling. 9 settings instead of 86, 3 inner folds instead of 5:
-# about 40x fewer fits. Folds already finished with the full grid are kept (each fold JSON records its grid).
+# penalty, and the MLP one of two shapes (we keep the smaller one, (256, 64), standardised, 200 epochs:
+# the larger network took 45+ min per fold, and the unscaled one diverged). 6 settings instead of 86, 3 inner folds instead of 5. Folds already finished with the full grid are kept (each fold JSON records its grid).
 GRIDS_SMALL = {
     "prior": [{}],
     "logreg": [{"scaler": [StandardScaler()], "model__C": [1e-3, 1e-1], "model__penalty": ["l2"]},
                {"scaler": [StandardScaler()], "model__C": [1e-1], "model__penalty": ["l1"]}],
     "lightgbm": [{"model__boosting_type": ["gbdt", "goss"], "model__n_estimators": [200],
                   "model__learning_rate": [0.1]}],
-    "mlp": [{"scaler": ["passthrough"], "model__hidden_layer_sizes": [(512, 256, 128), (256, 64)],
+    # one setting, no inner search. Standardised: on the raw intensities (~1e-3) the MLP diverged on the full data
+    # ("non-finite parameter weights") once the larger network and longer training were dropped.
+    "mlp": [{"scaler": [StandardScaler()], "model__hidden_layer_sizes": [(256, 64)],
              "model__activation": ["relu"], "model__alpha": [1e-4]}],
 }
 INNER_FOLDS_SMALL = 3
@@ -102,7 +106,7 @@ def make_pipeline(name):
     if name == "lightgbm":  # no scaler in their LightGBM pipeline
         return Pipeline([("model", lgb.LGBMClassifier(class_weight="balanced", n_jobs=1, random_state=SEED, verbose=-1))])
     model = (LogisticRegression(solver="saga", max_iter=500, class_weight="balanced", random_state=SEED)
-             if name == "logreg" else MLPClassifier(solver="adam", max_iter=500, random_state=SEED))
+             if name == "logreg" else MLP64(solver="adam", max_iter=MLP_MAX_ITER, random_state=SEED))
     return Pipeline([("scaler", "passthrough"), ("model", model)])
 
 
@@ -137,6 +141,10 @@ def to_pipeline_params(setting):
 def tune_and_fit(name, X, y, g, seed, n_jobs, grids=GRIDS, inner_folds=INNER_FOLDS):
     if name == "prior":
         return DummyClassifier(strategy="prior").fit(X, y), "{}", []
+    if sum(np.prod([len(v) for v in g.values()]) for g in grids[name]) == 1:   # a single setting: nothing to tune
+        setting = {k: v[0] for k, v in grids[name][0].items()}
+        model = make_pipeline(name).set_params(**setting).fit(X, y)
+        return model, canon(setting), [[canon(setting), None]]
     inner = StratifiedGroupKFold(inner_folds, shuffle=True, random_state=seed)
     search = GridSearchCV(make_pipeline(name), grids[name], scoring="roc_auc", cv=inner, n_jobs=n_jobs,
                           error_score=np.nan, verbose=1)
