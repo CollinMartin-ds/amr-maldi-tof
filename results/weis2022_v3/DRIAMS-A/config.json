@@ -1,0 +1,79 @@
+{
+  "version": "v3",
+  "data_dir": "data/processed/DRIAMS-A_v3",
+  "n_folds": 5,
+  "inner_folds": "StratifiedGroupKFold(3, shuffle=True, random_state=SEED + k)",
+  "seed": 0,
+  "max_dev": null,
+  "grid": "small",
+  "grids": {
+    "prior": [
+      {}
+    ],
+    "logreg": [
+      {
+        "scaler": [
+          "StandardScaler()"
+        ],
+        "model__C": [
+          0.001,
+          0.1
+        ],
+        "model__penalty": [
+          "l2"
+        ]
+      },
+      {
+        "scaler": [
+          "StandardScaler()"
+        ],
+        "model__C": [
+          0.1
+        ],
+        "model__penalty": [
+          "l1"
+        ]
+      }
+    ],
+    "lightgbm": [
+      {
+        "model__boosting_type": [
+          "gbdt",
+          "goss"
+        ],
+        "model__n_estimators": [
+          200
+        ],
+        "model__learning_rate": [
+          0.1
+        ]
+      }
+    ],
+    "mlp": [
+      {
+        "scaler": [
+          "passthrough"
+        ],
+        "model__hidden_layer_sizes": [
+          [
+            512,
+            256,
+            128
+          ],
+          [
+            256,
+            64
+          ]
+        ],
+        "model__activation": [
+          "relu"
+        ],
+        "model__alpha": [
+          0.0001
+        ]
+      }
+    ]
+  },
+  "protocol": "weis, grouped inner CV",
+  "note": "fold JSONs record which grid they used; folds finished earlier with the full grid are kept"
+}

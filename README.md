@@ -47,6 +47,17 @@ data/
 **Splits are made at patient/isolate level, never at spectrum level.** The test set is
 fixed in week 1 and is not looked at until week 4.
 
+**Data versions.** All scripts read the version set by `AMR_VERSION` (default `v3`, see `src/amr/config.py`).
+
+| Version | DRIAMS-A data | Grouping | Files |
+|---|---|---|---|
+| `v3` (current) | Hospital-hygiene samples removed, as in Weis et al. (screening swabs on selective media: ~98% resistant and recognisable from the spectrum, see notebook 06, section 5b) | Patient, in every split including the inner tuning folds; new locked test set with no patient in the dev set | `data/processed/DRIAMS-A_v3/`, `data/splits/DRIAMS-A_v3/`, `results/weis2022_v3/`, `results/v3/` |
+| `v2` (first) | All workstations | Case (inner tuning folds not grouped) | `data/processed/DRIAMS-A/`, `data/splits/DRIAMS-A/`, `results/weis2022_v2/`, `results/rqC/`, ... |
+
+To build v3 locally, put the DRIAMS-A id files `<year>_strat.csv` in `data/raw/` next to the v2 export and run
+`PYTHONPATH=src python -m amr.make_v3`. Notebooks 01 and 03 make the same files on Colab (`DATA_VERSION = "v3"`).
+DRIAMS-B/C/D have no workstation field, so hygiene samples cannot be removed there.
+
 ## Setup
 
 ```bash
@@ -72,11 +83,12 @@ docs/        project brief
 | Notebook | What it does | Output |
 |---|---|---|
 | `00_download_driams_colab` | Download DRIAMS from Dryad (Colab) | Drive / `data/raw/` |
-| `01_baselines_colab` | First baselines, EDA, patient-level splits | `data/splits/DRIAMS-A/` |
-| `02_weis2022_tuning_colab` | Weis et al. nested-CV tuning (LogReg, LightGBM, MLP) | `results/weis2022_v2/` |
-| `03_export_pairs_colab` | Export the 3 pairs from DRIAMS-A with split labels | `data/processed/DRIAMS-A/*.npz` |
+| `01_baselines_colab` | First baselines, EDA, patient-level splits (v3: hygiene samples dropped) | `data/splits/DRIAMS-A_v3/` |
+| `02_weis2022_tuning_colab` | Weis et al. nested-CV tuning (LogReg, LightGBM, MLP); same as `python -m amr.tune` | `results/weis2022_v3/` |
+| `03_export_pairs_colab` | Export the 3 pairs from DRIAMS-A with split labels | `data/processed/DRIAMS-A_v3/*.npz` |
 | `04_export_other_sites` | Export DRIAMS-B/C/D 2018 test sets (label parsing fixed) | `data/*_cross_site.npz`, `data/*_combined.npz` |
 | `05_rqC_first_pass` | First pass of RQ (c); superseded by `python -m amr.rqc` | `results/rqC_v1/` |
+| `06_eda_spectra_story` | Simple EDA for the poster: spectra, species, hospitals, years; 5b = why hygiene samples were removed | `results/figures/eda/` |
 
 **Conventions.** Notebooks are numbered in run order. No personal paths: set `DRIAMS_ROOT`
 (folder containing DRIAMS-A/B/C/D) as an environment variable; everything else is relative to the
@@ -108,7 +120,7 @@ Chosen research questions: **(b)** one model per pair vs. a shared model, and
 5. [ ] **Interpretability (two analyses):** SHAP on LightGBM and L1-LogReg coefficients over m/z. Check for the MRSA PSM-mec peak near m/z 2415, and whether important regions are stable across folds, years and sites.
 6. [ ] **Calibration:** recalibrate (Platt or isotonic, fitted on inner folds); reliability diagrams, ECE and Brier before/after, within DRIAMS-A and at B/C/D (predictions saved in `results/rqC/preds/`).
 7. [ ] **Final test-set evaluation:** run once, after everything is frozen, with bootstrap 95% CIs.
-8. [ ] **Explain the gap to Weis et al.:** our AUROCs are 0.80-0.89 vs. about 0.80 / 0.74 / 0.74 in the paper. Patient leakage is ruled out; document what differs (subset, years, splits).
+8. [x] **Explain the gap to Weis et al.:** explained by the hospital-hygiene samples (notebook 06, 5b). Fixed in data version v3; every result is being re-run on v3 (`python -m amr.tune`, then `rqc`, `rqb`, `shortcut`, `calibration`).
 9. [ ] **Poster** (A0, Gemini theme) with a limitations panel (single country, replicate spectra, small external sites, calibration under shift).
 10. [ ] **Reproducibility:** fill in the table below with one command per poster figure/table.
 
@@ -118,7 +130,12 @@ Chosen research questions: **(b)** one model per pair vs. a shared model, and
 
 | Output | Command |
 |--------|---------|
-| RQ (c) tables (`results/rqC/table_*.csv`) | `PYTHONPATH=src python -m amr.rqc` |
+| v3 dataset (`data/processed/DRIAMS-A_v3/`) | `PYTHONPATH=src python -m amr.make_v3` |
+| Baselines (`results/weis2022_v3/`) | `PYTHONPATH=src python -m amr.tune` |
+| RQ (c) tables (`results/v3/rqC/table_*.csv`) | `PYTHONPATH=src python -m amr.rqc --shared` |
+| RQ (b) table (`results/v3/rqB/table_rqb.csv`) | `PYTHONPATH=src python -m amr.rqb` |
+| Shortcut test, calibration (`results/v3/shortcut/`, `results/v3/calibration/`) | `PYTHONPATH=src python -m amr.shortcut`, `python -m amr.calibration` |
+| Final test set (`results/weis2022_v3/DRIAMS-A/test_results.csv`), once | `PYTHONPATH=src python -m amr.tune --evaluate-test` |
 | _TBD_  | _TBD_   |
 
 ## Team

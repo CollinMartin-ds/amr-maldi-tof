@@ -30,9 +30,9 @@ from sklearn.metrics import brier_score_loss
 from amr.metrics import expected_calibration_error
 
 PAIRS = ["S_aureus_oxacillin", "E_coli_ceftriaxone", "K_pneumoniae_ceftriaxone"]
-ROOT = Path(__file__).resolve().parents[2]
-V2 = ROOT / "results/weis2022_v2/DRIAMS-A/folds"
-RQC = ROOT / "results/rqC/preds"
+from amr.config import BASELINE_DIR, ROOT, results_dir  # AMR_VERSION, default v3
+V2 = BASELINE_DIR / "folds"  # out-of-fold predictions of the tuned baselines (name kept from v2)
+RQC = results_dir("rqC") / "preds"
 V2_NAME = {"lgbm": "lightgbm", "logreg": "logreg", "mlp": "mlp"}
 SEED = 0
 
@@ -168,7 +168,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["lgbm", "logreg", "mlp"])
     ap.add_argument("--shifts", nargs="+", default=["temporal", "cross_site", "combined"])
-    ap.add_argument("--out", default=str(ROOT / "results/calibration"))
+    ap.add_argument("--out", default=str(results_dir("calibration")))
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

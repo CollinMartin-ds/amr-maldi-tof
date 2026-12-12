@@ -43,9 +43,8 @@ PAIRS = ["S_aureus_oxacillin", "E_coli_ceftriaxone", "K_pneumoniae_ceftriaxone"]
 SPECIES = {"S_aureus_oxacillin": 0, "E_coli_ceftriaxone": 1, "K_pneumoniae_ceftriaxone": 2}
 DRUG = {"S_aureus_oxacillin": 0, "E_coli_ceftriaxone": 1, "K_pneumoniae_ceftriaxone": 1}
 N_FOLDS, SEED = 5, 0
-ROOT = Path(__file__).resolve().parents[2]
-A_DIR = ROOT / "data/processed/DRIAMS-A"
-V2_DIR = ROOT / "results/weis2022_v2/DRIAMS-A"
+from amr.config import A_DIR, ROOT, results_dir  # AMR_VERSION, default v3
+from amr.config import BASELINE_DIR as V2_DIR  # tuned per-pair baselines of the active version (name kept from v2)
 V2_NAME = {"lgbm": "lightgbm", "logreg": "logreg", "mlp": "mlp"}
 
 
@@ -92,8 +91,20 @@ def per_pair_frozen(pair, name, X, y, tr, va):
 
 
 # ----------------------------------------------------------------------------- models
+QUICK = False  # set by --quick: fixed settings, no inner tuning fits (LightGBM 200 trees, LogReg C=0.01)
+
+
 def fit_shared(name, X, y, g):
-    """Tune on a grouped inner hold-out, then refit on all of X. Returns (model, chosen setting, inner AUROCs)."""
+    """Tune on a grouped inner hold-out, then refit on all of X. Returns (model, chosen setting, inner AUROCs).
+    With QUICK, the setting is fixed (the middle of the grid) and only the final model is fitted."""
+    if QUICK and name == "lgbm":
+        base = dict(class_weight="balanced", learning_rate=0.1, random_state=SEED, verbose=-1, n_jobs=-1,
+                    deterministic=True, force_row_wise=True)
+        return lgb.LGBMClassifier(n_estimators=200, **base).fit(X, y), {"n_estimators": 200, "quick": True}, {}
+    if QUICK and name == "logreg":
+        m = Pipeline([("scaler", StandardScaler()), ("model", LogisticRegression(
+            C=1e-2, penalty="l2", solver="saga", max_iter=500, class_weight="balanced", random_state=SEED))])
+        return m.fit(X, y), {"C": 1e-2, "quick": True}, {}
     tr, va = next(GroupShuffleSplit(1, test_size=0.2, random_state=SEED).split(X, y, g))
     if name == "lgbm":
         base = dict(class_weight="balanced", learning_rate=0.1, random_state=SEED, verbose=-1, n_jobs=-1,
@@ -215,10 +226,14 @@ def build_table(out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["lgbm", "logreg", "mlp"])
-    ap.add_argument("--out", default=str(ROOT / "results/rqB"))
+    ap.add_argument("--out", default=str(results_dir("rqB")))
     ap.add_argument("--redo", action="store_true")
     ap.add_argument("--tables-only", action="store_true")
+    ap.add_argument("--quick", action="store_true",
+                    help="no inner tuning for the shared model: LightGBM 200 trees, LogReg C=0.01 (MLP is fixed anyway)")
     a = ap.parse_args()
+    global QUICK
+    QUICK = a.quick
     out = Path(a.out)
     if a.tables_only:
         return build_table(out)

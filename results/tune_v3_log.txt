@@ -1,0 +1,25 @@
+
+S_aureus_oxacillin: 2721 dev spectra, 1334 groups, 10.1% resistant
+  prior    fold 0: AUROC 0.500  AUPRC 0.101  {}  (0s)
+  prior    fold 1: AUROC 0.500  AUPRC 0.101  {}  (0s)
+  prior    fold 2: AUROC 0.500  AUPRC 0.099  {}  (0s)
+  prior    fold 3: AUROC 0.500  AUPRC 0.101  {}  (0s)
+  prior    fold 4: AUROC 0.500  AUPRC 0.101  {}  (0s)
+Fitting 5 folds for each of 30 candidates, totalling 150 fits
+  logreg   fold 0: AUROC 0.798  AUPRC 0.360  {"C": 0.001, "penalty": "l2", "scaler": "StandardScaler"}  (382s)
+Fitting 5 folds for each of 30 candidates, totalling 150 fits
+  logreg   fold 1: AUROC 0.777  AUPRC 0.310  {"penalty": null, "scaler": "none"}  (413s)
+Fitting 5 folds for each of 30 candidates, totalling 150 fits
+  logreg   fold 2: AUROC 0.799  AUPRC 0.373  {"C": 0.1, "penalty": "l1", "scaler": "StandardScaler"}  (451s)
+Fitting 5 folds for each of 30 candidates, totalling 150 fits
+  logreg   fold 3: AUROC 0.830  AUPRC 0.492  {"penalty": null, "scaler": "none"}  (472s)
+Fitting 5 folds for each of 30 candidates, totalling 150 fits
+  logreg   fold 4: AUROC 0.709  AUPRC 0.258  {"penalty": null, "scaler": "none"}  (465s)
+Fitting 5 folds for each of 48 candidates, totalling 240 fits
+  lightgbm fold 0: AUROC 0.794  AUPRC 0.408  {"boosting_type": "goss", "learning_rate": 0.1, "n_estimators": 200}  (1920s)
+Fitting 5 folds for each of 48 candidates, totalling 240 fits
+  lightgbm fold 1: AUROC 0.838  AUPRC 0.419  {"boosting_type": "gbdt", "learning_rate": 0.1, "n_estimators": 200}  (1694s)
+Fitting 5 folds for each of 48 candidates, totalling 240 fits
+  lightgbm fold 2: AUROC 0.756  AUPRC 0.306  {"boosting_type": "goss", "learning_rate": 0.1, "n_estimators": 200}  (1845s)
+Fitting 5 folds for each of 48 candidates, totalling 240 fits
+  lightgbm fold 3: AUROC 0.787  AUPRC 0.422  {"boosting_type": "dart", "learning_rate": 0.1, "n_estimators": 200}  (1630s)

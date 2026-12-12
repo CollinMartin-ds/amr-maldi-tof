@@ -30,14 +30,14 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 PAIRS = ["S_aureus_oxacillin", "E_coli_ceftriaxone", "K_pneumoniae_ceftriaxone"]
-ROOT = Path(__file__).resolve().parents[2]
+from amr.config import A_DIR, ROOT, XSITE_DIR, results_dir  # AMR_VERSION, default v3
 SEED = 0
 
 
 def site_data(pair):
-    a = np.load(ROOT / "data/processed/DRIAMS-A" / f"{pair}.npz", allow_pickle=True)
+    a = np.load(A_DIR / f"{pair}.npz", allow_pickle=True)
     m = a["year"].astype(str) == "2018"
-    xs = np.load(ROOT / "data" / f"{pair}_cross_site.npz", allow_pickle=True)
+    xs = np.load(XSITE_DIR / f"{pair}_cross_site.npz", allow_pickle=True)
     X = np.vstack([a["X"][m], xs["X_test"]]).astype(np.float32)
     lab = np.r_[np.full(m.sum(), "DRIAMS-A"), xs["site_test"].astype(str)]
     grp = np.r_[a["group"][m].astype(str), np.char.add("other_", np.arange(len(xs["site_test"])).astype(str))]
@@ -45,7 +45,7 @@ def site_data(pair):
 
 
 def year_data(pair):
-    a = np.load(ROOT / "data/processed/DRIAMS-A" / f"{pair}.npz", allow_pickle=True)
+    a = np.load(A_DIR / f"{pair}.npz", allow_pickle=True)
     yr = a["year"].astype(str)
     m = np.isin(yr, ["2016", "2017", "2018"])
     return a["X"][m].astype(np.float32), yr[m], a["group"][m].astype(str)
@@ -102,7 +102,7 @@ def main():
     ap.add_argument("--tasks", nargs="+", default=["site", "year"])
     ap.add_argument("--pairs", nargs="+", default=PAIRS)
     ap.add_argument("--models", nargs="+", default=["logreg", "lgbm", "logreg_tic"])
-    ap.add_argument("--out", default=str(ROOT / "results/shortcut"))
+    ap.add_argument("--out", default=str(results_dir("shortcut")))
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

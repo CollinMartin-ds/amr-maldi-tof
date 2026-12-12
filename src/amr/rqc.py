@@ -47,10 +47,8 @@ from amr.metrics import bootstrap_ci
 PAIRS = ["S_aureus_oxacillin", "E_coli_ceftriaxone", "K_pneumoniae_ceftriaxone"]
 MODELS = ["lgbm", "logreg", "mlp"]
 SEED = 0
-ROOT = Path(__file__).resolve().parents[2]
-A_DIR = ROOT / "data/processed/DRIAMS-A"
-XSITE_DIR = ROOT / "data"  # *_cross_site.npz with the DRIAMS-B/C/D 2018 test sets
-PARAMS_CSV = ROOT / "results/weis2022_v2/DRIAMS-A/frozen_params.csv"
+from amr.config import A_DIR, BASELINE_DIR, PARAMS_CSV, ROOT, VERSION, XSITE_DIR, results_dir  # AMR_VERSION, default v3
+EXCLUDE_LOCKED = VERSION != "v2"  # v3: the locked test set is reserved for the final evaluation
 SMALL_LEAF = 3  # min_child_samples for LightGBM on tiny target sets
 
 
@@ -112,17 +110,18 @@ def finetune(name, base, p, X_src, y_src, X_k, y_k, seed=SEED):
 def load_shift(pair, shift, drop_locked_test=False, src_groups=False):
     """Return X_src, y_src, X_tgt, y_tgt, site_tgt, groups_tgt (case IDs, or None where they do not exist).
 
-    drop_locked_test: the locked DRIAMS-A test spectra are removed from every training set, and the temporal
-    test set becomes the locked 2018 test spectra only. Those were never used for training or for choosing
-    hyperparameters, so the temporal result is then free of both leaks.
+    v3 (default): the locked DRIAMS-A test spectra are left out of everything here, training and target, so they
+    stay untouched for the final evaluation (python -m amr.tune --evaluate-test).
+    v2 only, drop_locked_test: the locked test spectra are removed from every training set, and the temporal
+    test set becomes the locked 2018 test spectra only (the "clean" temporal test of the v2 analysis).
     """
     z = np.load(A_DIR / f"{pair}.npz", allow_pickle=True)
     X, y, year, fold = z["X"].astype(np.float32), z["y"].astype(int), z["year"].astype(str), z["fold"].astype(str)
     group = z["group"].astype(str)
-    keep = (fold != "test") if drop_locked_test else np.ones(len(y), bool)
+    keep = (fold != "test") if (drop_locked_test or EXCLUDE_LOCKED) else np.ones(len(y), bool)
     early, late = np.isin(year, ["2015", "2016", "2017"]), year == "2018"
     if shift == "temporal":
-        tgt = late & (fold == "test") if drop_locked_test else late
+        tgt = late & (fold == "test") if drop_locked_test else late & keep
         out = (X[early & keep], y[early & keep], X[tgt], y[tgt], np.full(tgt.sum(), "DRIAMS-A-2018"), group[tgt])
         return out + (group[early & keep],) if src_groups else out
     xs = np.load(XSITE_DIR / f"{pair}_cross_site.npz", allow_pickle=True)
@@ -322,7 +321,7 @@ def build_tables(out):
     full = d[d.eval_set == "full_target"].copy()
     full["AUROC [95% CI]"] = [ci(*v) for v in full[["auroc", "auroc_lo", "auroc_hi"]].values]
     full["AUPRC [95% CI]"] = [ci(*v) for v in full[["auprc", "auprc_lo", "auprc_hi"]].values]
-    cv = pd.read_csv(ROOT / "results/weis2022_v2/DRIAMS-A/cv_results.csv", header=[0, 1], index_col=[0, 1])
+    cv = pd.read_csv(BASELINE_DIR / "cv_results.csv", header=[0, 1], index_col=[0, 1])
     pooled = full[full.site == "pooled"]
     shift_tab = pooled.pivot_table(index=["pair", "model"], columns="shift", values="AUROC [95% CI]", aggfunc="first")
     cvm = {(p, {"lightgbm": "lgbm"}.get(m, m)): f"{cv.loc[(p, m), ('auroc', 'mean')]:.3f} ± {cv.loc[(p, m), ('auroc', 'std')]:.3f}"
@@ -355,7 +354,7 @@ def main():
     ap.add_argument("--n-boot", type=int, default=1000)
     ap.add_argument("--drop-locked-test", action="store_true",
                     help="exclude the locked DRIAMS-A test spectra from every training set")
-    ap.add_argument("--out", default=str(ROOT / "results/rqC"))
+    ap.add_argument("--out", default=str(results_dir("rqC")))
     ap.add_argument("--tables-only", action="store_true", help="only rebuild the tables from saved units")
     ap.add_argument("--redo", action="store_true", help="recompute units that are already saved")
     ap.add_argument("--target-split", choices=["case", "spectrum"], default="case",
@@ -363,18 +362,31 @@ def main():
                          "or per spectrum (to measure how much a per-spectrum split inflates the recovery results)")
     ap.add_argument("--shared", action="store_true", help="also run the shared all-pairs model (RQ b under shift)")
     ap.add_argument("--shared-only", action="store_true", help="only run the shared all-pairs model")
+    ap.add_argument("--quick", action="store_true",
+                    help="faster run: 200 bootstrap resamples instead of 1000, and adaptation budgets k=50 and 20%% "
+                         "only (k=25 dropped; it behaved like k=50). Same models, splits and shifts.")
     a = ap.parse_args()
+    budgets = (50, None) if a.quick else (25, 50, None)
+    if a.quick and a.n_boot == 1000:
+        a.n_boot = 200
+    if a.quick:  # the shared model (--shared) also skips its inner tuning
+        import amr.rqb
+        amr.rqb.QUICK = True
+    if a.drop_locked_test and EXCLUDE_LOCKED:
+        raise SystemExit("--drop-locked-test is a v2 option. In v3 the locked test set is always left out of RQ (c); "
+                         "it is used once, by python -m amr.tune --evaluate-test.")
     out = Path(a.out)
     if a.tables_only:
         return build_tables(out)
-    cfg = {**vars(a), "seed": SEED, "budgets": [25, 50, "20pct"], "lgbm_small_min_child_samples": SMALL_LEAF,
-           "params_file": str(PARAMS_CSV.relative_to(ROOT))}
+    cfg = {**vars(a), "seed": SEED, "budgets": [b if b else "20pct" for b in budgets], "lgbm_small_min_child_samples": SMALL_LEAF,
+           "params_file": str(PARAMS_CSV.relative_to(ROOT)), "data_version": VERSION, "data_dir": str(A_DIR.relative_to(ROOT)),
+           "locked_test_excluded": EXCLUDE_LOCKED}
     out.mkdir(parents=True, exist_ok=True)
     tag = "_".join(a.shifts) + ("_nolocked" if a.drop_locked_test else "") + ("_shared" if a.shared or a.shared_only else "") \
         + ("" if a.target_split == "case" else "_spectrumsplit")
     (out / f"config_{tag}_{time.strftime('%Y%m%d-%H%M')}.json").write_text(json.dumps(cfg, indent=2))
     if not a.shared_only:
-        run(a.shifts, a.pairs, a.models, (25, 50, None), a.n_boot, a.drop_locked_test, out, a.redo, a.target_split)
+        run(a.shifts, a.pairs, a.models, budgets, a.n_boot, a.drop_locked_test, out, a.redo, a.target_split)
     if a.shared or a.shared_only:
         run_shared(a.shifts, a.models, a.n_boot, a.drop_locked_test, out, a.redo)
     build_tables(out)
