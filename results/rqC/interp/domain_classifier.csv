@@ -1,0 +1,15 @@
+pair,task,a,b,n_a,n_b,auroc,auroc_lo,auroc_hi
+S_aureus_oxacillin,control,A 2018 (half 1),A 2018 (half 2),576,550,0.5084,0.472,0.5422
+S_aureus_oxacillin,time,A 2015-17,A 2018,1500,1126,0.9752,0.97,0.9798
+S_aureus_oxacillin,hospital,A 2018,B,1126,346,0.9999,0.9998,1.0
+S_aureus_oxacillin,hospital,A 2018,C,1126,738,0.9988,0.9971,0.9998
+E_coli_ceftriaxone,control,A 2018 (half 1),A 2018 (half 2),635,606,0.5145,0.4807,0.546
+E_coli_ceftriaxone,time,A 2015-17,A 2018,1500,1241,0.974,0.9681,0.9789
+E_coli_ceftriaxone,hospital,A 2018,B,1241,213,0.9996,0.999,1.0
+E_coli_ceftriaxone,hospital,A 2018,C,1241,916,0.9992,0.998,0.9999
+E_coli_ceftriaxone,hospital,A 2018,D,1241,1500,0.9995,0.999,0.9999
+K_pneumoniae_ceftriaxone,control,A 2018 (half 1),A 2018 (half 2),357,352,0.5795,0.5368,0.6178
+K_pneumoniae_ceftriaxone,time,A 2015-17,A 2018,1500,709,0.9701,0.9617,0.9776
+K_pneumoniae_ceftriaxone,hospital,A 2018,B,709,152,0.9993,0.9982,0.9999
+K_pneumoniae_ceftriaxone,hospital,A 2018,C,709,366,0.9996,0.9992,0.9999
+K_pneumoniae_ceftriaxone,hospital,A 2018,D,709,1500,0.998,0.9956,0.9995
