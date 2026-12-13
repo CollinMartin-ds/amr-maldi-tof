@@ -1,7 +1,7 @@
 numpy
 pandas
 scipy
-scikit-learn
+scikit-learn==1.7.2   # pinned: StratifiedGroupKFold(shuffle=True) splits differently from 1.8 on; 1.7.2 reproduces the committed v3 splits
 lightgbm
 torch
 shap

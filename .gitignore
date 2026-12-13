@@ -37,3 +37,6 @@ poster/*.toc
 
 # Site exports (DRIAMS-B/C/D), hundreds of MB
 data/*.npz
+
+# Smoke-test output of amr.uncertainty (synthetic data)
+results/uncertainty_smoke/
