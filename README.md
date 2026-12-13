@@ -71,11 +71,11 @@ pytest
 
 ```
 configs/     YAML experiment configs (seed, pair, model, split)
-src/amr/     data loading, splits, metrics, models; rqc.py = RQ (c) pipeline
+src/amr/     data loading, splits, metrics, models; rqc.py = RQ (c) pipeline; uncertainty.py = RQ (d) pipeline
 notebooks/   numbered in run order (see below)
 tests/       unit tests (splits, metrics)
 data/        raw/ and processed/ (git-ignored), splits/ (committed), *.npz site exports (git-ignored)
-results/     one folder per experiment: weis2022_v2/, rqC/, rqC_v1/
+results/     one folder per experiment: weis2022_v2/, rqC/, rqC_v1/; v3 outputs under v3/ (incl. v3/uncertainty/)
 poster/      A0 poster (Gemini beamerposter theme)
 docs/        project brief
 ```
@@ -121,8 +121,9 @@ Chosen research questions: **(b)** one model per pair vs. a shared model, and
 6. [ ] **Calibration:** recalibrate (Platt or isotonic, fitted on inner folds); reliability diagrams, ECE and Brier before/after, within DRIAMS-A and at B/C/D (predictions saved in `results/rqC/preds/`).
 7. [ ] **Final test-set evaluation:** run once, after everything is frozen, with bootstrap 95% CIs.
 8. [x] **Explain the gap to Weis et al.:** explained by the hospital-hygiene samples (notebook 06, 5b). Fixed in data version v3; every result is being re-run on v3 (`python -m amr.tune`, then `rqc`, `rqb`, `shortcut`, `calibration`).
-9. [ ] **Poster** (A0, Gemini theme) with a limitations panel (single country, replicate spectra, small external sites, calibration under shift).
-10. [ ] **Reproducibility:** fill in the table below with one command per poster figure/table.
+9. [ ] **RQ (d) uncertainty** (`src/amr/uncertainty.py`): LightGBM bootstrap ensemble (K=10) and MLP deep ensemble (K=5), Platt-calibrated, with label-conditional conformal prediction (alpha 0.05). Selective prediction: coverage at 5% error for single-model confidence vs ensemble total / epistemic uncertainty vs conformal confidence, within DRIAMS-A and under the RQ (c) shifts; does epistemic uncertainty rise at B/C/D, and does conformal coverage break there? Needs the v3 data and tuned v3 baselines (`make_v3`, then `tune`) and `data/*_cross_site.npz`. Check the pipeline first with `--smoke` (synthetic data, about 15 s), then time one unit (`--settings within_A --pairs S_aureus_oxacillin`) before the full run. The full run is resumable per unit.
+10. [ ] **Poster** (A0, Gemini theme) with a limitations panel (single country, replicate spectra, small external sites, calibration under shift).
+11. [ ] **Reproducibility:** fill in the table below with one command per poster figure/table.
 
 ## Reproducing results
 
@@ -137,6 +138,7 @@ Chosen research questions: **(b)** one model per pair vs. a shared model, and
 | Shortcut test, calibration (`results/v3/shortcut/`, `results/v3/calibration/`) | `PYTHONPATH=src python -m amr.shortcut`, `python -m amr.calibration` |
 | Peak overlap: resistance vs hospital vs hygiene, m/z 2415, dropping hospital bins (`results/v3/importance/`) | `PYTHONPATH=src python -m amr.importance` |
 | Final test set (`results/weis2022_v3/DRIAMS-A/test_results.csv`), once | `PYTHONPATH=src python -m amr.tune --evaluate-test` |
+| RQ (d) uncertainty (`results/v3/uncertainty/table_*.csv`, `fig_*.png`) | `PYTHONPATH=src python -m amr.uncertainty` |
 | _TBD_  | _TBD_   |
 
 ## Team
