@@ -33,8 +33,8 @@ import pandas as pd
 from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[2]
-RES = ROOT / "results/rqC"
-A_DIR = ROOT / "data/processed/DRIAMS-A"
+RES = ROOT / "results/v3/rqC"
+A_DIR = ROOT / "data/processed/DRIAMS-A_v3"
 XSITE_DIR = ROOT / "data"
 
 PAIRS = ["S_aureus_oxacillin", "E_coli_ceftriaxone", "K_pneumoniae_ceftriaxone"]
@@ -107,7 +107,7 @@ def load_long(res: Path, nolocked: bool = False) -> pd.DataFrame:
 
 def _cv_reference_rows() -> pd.DataFrame:
     """In-distribution rows from frozen_params.csv (outer_auroc_mean ± outer_auroc_std; the error bar is 1 sd)."""
-    p = ROOT / "results/weis2022_v2/DRIAMS-A/frozen_params.csv"
+    p = ROOT / "results/weis2022_v3/DRIAMS-A/frozen_params.csv"
     if not p.exists():
         print("  note: no indist rows and no frozen_params.csv -> figures drawn without the in-distribution reference")
         return pd.DataFrame()
@@ -337,30 +337,28 @@ GRID_C = {
 
 
 def _curves(f, pair, shift):
-    """{model: dict(zero, z, ft=[k1,k2,20%], to=[k1,k2,20%])} on the 80% eval part; np.nan where missing."""
+    """{ (pair, model): dict(zero, z, ft=[k_1, ..., 20%], to=[k_1, ..., 20%]) } on eval80."""
     out, ks = {}, None
     for m in MODELS:
         g = f[(f.base == shift) & (f.model == m) & ((f.pair == pair) if pair else True)]
-        if pair is None:   # overall row: one curve per pair x model
-            parts = [(pp, g[g.pair == pp]) for pp in PAIRS]
-        else:
-            parts = [(pair, g)]
+        parts = [(pp, g[g.pair == pp]) for pp in PAIRS] if pair is None else [(pair, g)]
         for pp, gg in parts:
             def one(method, budget=None, prefix=None):
                 r = gg[(gg.method == method) & ((gg.budget == budget) if budget else True)]
                 if prefix:
                     r = r[r.budget.str.startswith(prefix)]
                 return float(r.auroc.iloc[0]) if len(r) else np.nan
-            kb = sorted({b for b in gg.budget.unique() if b.startswith("k=")}, key=lambda b: int(b[2:]))[:2]
-            ks = ks or [b[2:] for b in kb]
-            seq = [kb[0] if len(kb) > 0 else None, kb[1] if len(kb) > 1 else None]
+
+            kb = sorted({b for b in gg.budget.unique() if str(b).startswith("k=")}, key=lambda b: int(str(b)[2:]))
+            if kb and ks is None:
+                ks = [str(b)[2:] for b in kb]
             out[(pp, m)] = dict(
                 zero=one("0_zero_shot", "-"),
                 z=one("1_zscore", "-"),
-                ft=[one("2_finetune", b) if b else np.nan for b in seq] + [one("2_finetune", prefix="20pct")],
-                to=[one("3_target_only", b) if b else np.nan for b in seq] + [one("3_target_only", prefix="20pct")],
+                ft=[one("2_finetune", b) for b in kb] + [one("2_finetune", prefix="20pct")],
+                to=[one("3_target_only", b) for b in kb] + [one("3_target_only", prefix="20pct")],
             )
-    return out, ks or ["25", "50"]
+    return out, (ks if ks is not None else [])
 
 
 def fig_recovery_grid(d, out):
@@ -376,7 +374,7 @@ def _recovery_grid(d, out):
     if not shifts:
         print("  fig3 grid skipped: no recovery rows")
         return
-    rows = [(p, PAIR_TITLES[p]) for p in PAIRS if p in set(f.pair)] + [(None, "All pairs")]
+    rows = [(p, PAIR_TITLES[p]) for p in PAIRS if p in set(f.pair)]
     fig, axes = plt.subplots(len(rows), len(shifts), figsize=(6.3 * len(shifts), 4.2 * len(rows)), sharey=True, sharex=True, squeeze=False)
     x = np.arange(4)
     for i, (pair, rlab) in enumerate(rows):
@@ -387,9 +385,11 @@ def _recovery_grid(d, out):
             if not cs:
                 ax.axis("off")
                 continue
+            ticks = ["0"] + ks + ["20%"]
+            x = np.arange(len(ticks))
             zero = np.array([c["zero"] for c in cs])
             zsc = np.array([c["z"] for c in cs])
-            ft = np.array([[c["zero"]] + c["ft"] for c in cs])      # x = 0, k1, k2, 20%
+            ft = np.array([[c["zero"]] + c["ft"] for c in cs])
             to = np.array([[np.nan] + c["to"] for c in cs])
             for arr, col, lab, ls, mk in (
                 (ft, GRID_C["ft"], "Fine-tune source model", "-", "o"),
@@ -421,9 +421,9 @@ def _recovery_grid(d, out):
                 ax.axhline(rv, color="#08306b", ls="--", lw=1.6, label="In-distribution" if (i == 0 and j == 0) else None)
             ax.axhline(0.5, color="#9ecae1", ls=":", lw=1.5)
             ax.set_ylim(0.45, 0.95)
-            ax.set_xlim(-0.4, 3.3)
+            ax.set_xlim(-0.4, len(ticks) - 0.7)
             ax.set_xticks(x)
-            ax.set_xticklabels(["0", ks[0], ks[1], "20%"] if len(ks) > 1 else ["0", "25", "50", "20%"])
+            ax.set_xticklabels(ticks)
             ax.grid(ls="--", alpha=0.35, color="#c6dbef")
             if i == 0:
                 ax.set_title(slab, fontweight="bold", fontsize=17)
@@ -436,7 +436,7 @@ def _recovery_grid(d, out):
     fig.text(
         0.5,
         -0.005,
-        "Lines/markers: mean over the 3 models (all pairs × models in the last row); shaded band and bars: min-max. "
+        "Lines/markers: mean over the 3 models; shaded band and bars: min-max. "
         "AUROC on the held-out 80% of the target data.",
         ha="center",
         fontsize=13,
@@ -444,72 +444,6 @@ def _recovery_grid(d, out):
     )
     fig.tight_layout()
     _save(fig, out, "fig3_recovery_grid")
-
-
-# ----------------------------------------------------------------------------- fig 4
-def fig_gap(out, res, nolocked=False, shifts=("cross_site", "combined")):
-    p = res / "table_gap_recovered.csv"
-    if not p.exists():
-        print("  fig4 skipped: run `python -m amr.rqc --tables-only` to create table_gap_recovered.csv")
-        return
-    g = pd.read_csv(p)
-    g["base"] = _base(g["shift"])
-    g = g[g["shift"].str.endswith("_nolocked") == nolocked]
-    spec = [
-        ("1_zscore", "-", "Z-score\nalignment", "z"),
-        ("2_finetune", "k=25", "Fine-tune\n25 labels", "ft50"),
-        ("2_finetune", "k=50", "Fine-tune\n50 labels", "ft50"),
-        ("2_finetune", "20pct", "Fine-tune\n20% labels", "ft20"),
-        ("3_target_only", "20pct", "Target-only\n20% labels", "to20"),
-    ]
-    shifts = [s for s in shifts if s in set(g.base)]
-    if not shifts:
-        print("  fig4 skipped: no usable shifts")
-        return
-    fig, axes = plt.subplots(1, len(shifts), figsize=(10.5 * len(shifts), 6.6), sharey=True)
-    axes = np.atleast_1d(axes)
-    rng = np.random.default_rng(0)
-    for ax, s in zip(axes, shifts):
-        for i, (meth, bud, lab, ck) in enumerate(spec):
-            r = g[(g.base == s) & (g.method == meth)]
-            r = r[r.budget.str.startswith("20pct")] if bud == "20pct" else r[r.budget == bud]
-            v = r.recovered.dropna().values
-            if not len(v):
-                continue
-            ax.bar(i, np.median(v), 0.62, color=METHOD_COLORS[ck], edgecolor="white")
-            ax.scatter(
-                i + rng.uniform(-0.18, 0.18, len(v)),
-                np.clip(v, -0.6, 1.3),
-                s=55,
-                color="#08306b",
-                alpha=0.75,
-                zorder=3,
-            )
-            ax.text(i, 1.2, f"{np.median(v):+.0%}", ha="center", fontsize=17, fontweight="bold", color="#08306b")
-        ax.axhline(0, color="#08306b", lw=1.2)
-        ax.axhline(1, color="#2171b5", ls="--", lw=1.8)
-        ax.text(len(spec) - 0.5, 1.02, "full recovery", color="#2171b5", ha="right", fontsize=14)
-        ax.set_xticks(range(len(spec)))
-        ax.set_xticklabels([x[2] for x in spec], fontsize=13)
-        ax.set_ylim(-0.65, 1.35)
-        ax.set_yticks([-0.5, 0, 0.5, 1.0])
-        ax.set_yticklabels(["-50%", "0%", "50%", "100%"])
-        ax.set_title(SHIFT_SHORT[s], fontsize=16, fontweight="bold")
-        ax.grid(axis="y", ls="--", alpha=0.35, color="#9ecae1")
-        ax.set_axisbelow(True)
-    axes[0].set_ylabel("Share of lost AUROC won back")
-    fig.text(
-        0.5,
-        -0.03,
-        "Bars: median over 3 species-drug pairs × 3 models. Dots: individual pair × model "
-        "(clipped to [-60%, 130%]).\nLoss = in-distribution AUROC − zero-shot AUROC on the same held-out spectra; "
-        "only cases with a loss > 0.03 count.",
-        ha="center",
-        fontsize=14,
-        color="#08306b",
-    )
-    fig.tight_layout()
-    _save(fig, out, "fig4_gap_recovered")
 
 
 # ----------------------------------------------------------------------------- fig 5
@@ -603,7 +537,7 @@ def fig_setup(out):
 # ----------------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--res", default=str(RES), help="results/rqC directory")
+    ap.add_argument("--res", default=str(RES), help="results/v3/rqC directory")
     ap.add_argument("--out", default=None, help="figure directory (default: <res>/figures)")
     ap.add_argument("--nolocked", action="store_true", help="use the *_nolocked variant of the results")
     ap.add_argument("--shift", default="cross_site", choices=["cross_site", "combined", "temporal"],
@@ -613,7 +547,7 @@ def main():
     a = ap.parse_args()
     res = Path(a.res)
     out = Path(a.out) if a.out else res / "figures"
-    want = set(a.only) if a.only else set(range(7))
+    want = set(a.only) if a.only else set(range(6))
     d = load_long(res, a.nolocked) if want & {1, 2, 3, 6} else None
     if 0 in want:
         fig_setup(out)
@@ -624,10 +558,8 @@ def main():
     if 3 in want:
         fig_recovery_grid(d, out)
     if 4 in want:
-        fig_gap(out, res, a.nolocked)
-    if 5 in want:
         fig_pca(out, a.pca_pair)
-    if 6 in want:
+    if 5 in want:
         fig_recovery(d, out, a.shift)
 
 
