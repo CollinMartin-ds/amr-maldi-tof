@@ -4,7 +4,7 @@ One implementation produces every RQ (c) number, so the shift table, the
 per-hospital table and the recovery table all come from the same fitted models.
 
 Models and hyperparameters are exactly the tuned Weis et al. (2022) setup from
-notebooks/02_weis2022_tuning_colab.ipynb (results/weis2022_v2/DRIAMS-A/frozen_params.csv):
+notebooks/weis2022_tuning_colab.ipynb (results/weis2022_v2/DRIAMS-A/frozen_params.csv):
 sklearn LogisticRegression (saga), LightGBM, and sklearn MLPClassifier. No PyTorch MLP.
 
 Shifts (same definitions as the first RQ (c) pass):

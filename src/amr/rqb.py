@@ -47,6 +47,7 @@ DRUG = {"S_aureus_oxacillin": 0, "E_coli_ceftriaxone": 1, "K_pneumoniae_ceftriax
 N_FOLDS, SEED = 5, 0
 from amr.config import A_DIR, MLP_MAX_ITER, ROOT, VERSION, results_dir  # AMR_VERSION, default v3
 from amr.config import BASELINE_DIR as V2_DIR  # tuned per-pair baselines of the active version (name kept from v2)
+SOURCE_NAME = {"refit_frozen_v2_params": "refit with tuned settings"}  # older fold files
 V2_NAME = {"lgbm": "lightgbm", "logreg": "logreg", "mlp": "mlp"}
 
 
@@ -59,7 +60,7 @@ def load_dev(pair):
 
 
 def outer_folds(y, groups):
-    """Exactly the outer folds of notebooks/02_weis2022_tuning_colab."""
+    """Exactly the outer folds of notebooks/weis2022_tuning_colab."""
     return list(StratifiedGroupKFold(N_FOLDS, shuffle=True, random_state=SEED).split(np.zeros(len(y)), y, groups))
 
 
@@ -77,7 +78,7 @@ def check_no_case_overlap(pair, groups, folds):
             raise RuntimeError(f"{pair} fold {k}: {len(both)} cases in both train and validation (leakage)")
 
 
-def folds_match_v2(pair, y, folds):
+def folds_match_baseline(pair, y, folds):
     for k, (_, va) in enumerate(folds):
         r = json.loads((V2_DIR / "folds" / f"{pair}_lightgbm_{k}.json").read_text())
         if not np.array_equal(np.asarray(r["y"]), y[va]):
@@ -159,12 +160,12 @@ def run(models, out, redo=False):
         X, y, g = load_dev(pair)
         folds = outer_folds(y, g)
         check_no_case_overlap(pair, g, folds)
-        match = folds_match_v2(pair, y, folds)
+        match = folds_match_baseline(pair, y, folds)
         data[pair] = (X, y, g, folds)
         print(f"{pair}: {len(y)} dev spectra, {y.mean():.1%} resistant; no case in both train and validation; "
               f"folds {'match' if match else 'DO NOT match'} results/weis2022_v2"
               f"{'' if match else ' -> per-pair models are refitted with frozen v2 hyperparameters'}", flush=True)
-        (out / f"folds_match_v2_{pair}.txt").write_text(str(match))
+        (out / f"folds_match_baseline_{pair}.txt").write_text(str(match))
 
     for name in models:
         for k in range(N_FOLDS):
@@ -186,9 +187,9 @@ def run(models, out, redo=False):
                 prob = model.predict_proba(np.hstack([X[va], task_features(p, len(va))]))[:, 1]
                 res["pairs"][p] = {"y": y[va].tolist(), "p": prob.tolist(),
                                    "auroc": roc_auc_score(y[va], prob), "auprc": average_precision_score(y[va], prob)}
-                if (out / f"folds_match_v2_{p}.txt").read_text() == "False":
+                if (out / f"folds_match_baseline_{p}.txt").read_text() == "False":
                     pp = per_pair_frozen(p, name, X, y, folds[k][0], va)
-                    res["pairs"][p]["per_pair"] = {"source": "refit_frozen_v2_params", "p": pp.tolist(),
+                    res["pairs"][p]["per_pair"] = {"source": "refit with tuned settings", "p": pp.tolist(),
                                                    "auroc": roc_auc_score(y[va], pp), "auprc": average_precision_score(y[va], pp)}
                 msg.append(f"{p.split('_')[0][:2]} {res['pairs'][p]['auroc']:.3f}")
             f.write_text(json.dumps(res))
@@ -203,7 +204,7 @@ def build_table(out):
         for p, s in r["pairs"].items():
             v2 = s.get("per_pair") or json.loads((V2_DIR / "folds" / f"{p}_{V2_NAME[r['model']]}_{r['fold']}.json").read_text())
             rows.append({"pair": p, "model": r["model"], "fold": r["fold"],
-                         "per_pair_source": v2.get("source", "weis2022_v2 (nested-CV tuned)"),
+                         "per_pair_source": SOURCE_NAME.get(v2.get("source"), v2.get("source", "tuned baseline (nested CV)")),
                          "per_pair_auroc": v2["auroc"], "shared_auroc": s["auroc"],
                          "per_pair_auprc": v2["auprc"], "shared_auprc": s["auprc"]})
     if not rows:

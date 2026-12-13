@@ -7,8 +7,8 @@ and plots only the domain-classifier bar chart.
 Does not touch `make_model` or `amr.rqc`, and relies only on the `.npz` files.
 
 Usage (from repo root):
-  PYTHONPATH=src python rqc_domain_only.py
-  PYTHONPATH=src python rqc_domain_only.py --domain-model lgbm
+  PYTHONPATH=src python -m amr.rqc_interp
+  PYTHONPATH=src python -m amr.rqc_interp --domain-model lgbm
 """
 from __future__ import annotations
 
@@ -30,9 +30,10 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from amr.metrics import bootstrap_ci
+from amr.config import results_dir
 from amr.rqc import A_DIR, PAIRS, ROOT, SEED, XSITE_DIR
 
-RES = ROOT / "results/rqC"
+RES = results_dir("rqC")
 PAIR_TITLES = {
     "S_aureus_oxacillin": "S. aureus + oxacillin",
     "E_coli_ceftriaxone": "E. coli + ceftriaxone",

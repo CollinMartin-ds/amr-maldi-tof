@@ -1,7 +1,7 @@
 """Poster figures for RQ (c): generalisation over time and across hospitals.
 
-Reads the files written by `python -m amr.rqc` (results/rqC/rqc_long.csv and table_gap_recovered.csv) and writes
-poster-sized PNG (300 dpi) + PDF into results/rqC/figures/.
+Reads the files written by `python -m amr.rqc` (results/v3/rqC/rqc_long.csv) and writes
+poster-sized PNG (300 dpi) + PDF into results/v3/rqC/figures/.
 
   fig1_shift_degradation   AUROC (95% CI) in-distribution / temporal / hospital / combined, with the drop annotated
   fig2_per_hospital        per-hospital AUROC heatmap; dark navy = below chance, dagger = <30 resistant cases

@@ -1,151 +1,106 @@
-# AMR prediction from MALDI-TOF mass spectra
+# Predicting antibiotic resistance from MALDI-TOF spectra
 
-**ML for Healthcare (UC3M, 2026/27): Project 1, AI in Microbiology**
+Project 1 for Machine Learning in Healthcare (UC3M, December 2026).
+Team: Collin Martin, Lukas Juranek, Silvia Andreeva.
 
-MALDI-TOF identifies the species of a clinical isolate in minutes. The antimicrobial
-susceptibility test (AST) takes another 24–72 h. This project asks whether resistance
-can be predicted straight from the spectrum, so that empirical therapy can be adjusted
-a day or two earlier.
+## What this project is about
 
-> **Decision supported:** *Within one hour of species identification, flag isolates
-> likely to be resistant to <drug> so that empirical therapy can be adjusted.*
+A MALDI-TOF mass spectrometer identifies the bacteria in a sample within minutes, but the test that tells
+doctors which antibiotic will work takes another one to three days. We tried to predict resistance directly
+from the spectrum, using the public DRIAMS data and following Weis et al. (2022).
 
-## Core task
+We looked at three species and drug pairs: *S. aureus* with oxacillin (MRSA), *E. coli* with ceftriaxone and
+*K. pneumoniae* with ceftriaxone. Our questions were:
 
-Binary resistance prediction (S vs. R; I is merged into R) for the reference
-species–drug pairs from Weis et al. (2022):
-
-| Species                 | Drug         |
-|-------------------------|--------------|
-| *Staphylococcus aureus* | oxacillin (MRSA) |
-| *Escherichia coli*      | ceftriaxone  |
-| *Klebsiella pneumoniae* | ceftriaxone  |
-
-Baselines to reproduce: logistic regression, LightGBM and MLP on binned spectra.
-
-## Research questions (pick ≥ 2)
-
-- [ ] (a) Representation: binned vs. peak lists vs. learned (1D CNN / transformer / PIKE)
-- [ ] (b) One model per pair vs. multi-task / multi-label
-- [ ] (c) Generalisation over time (early → late years) and across hospitals (A → B/C/D)
-- [ ] (d) Calibration and selective prediction
-- [ ] (e) Low-data regimes: learning curves, transfer, semi-supervised
+1. **Baseline:** can we reproduce the logistic regression, LightGBM and MLP results of the paper?
+2. **Research question B:** is one model per pair better than one shared model for all pairs?
+3. **Research question C:** how well do the models hold up over time and at other hospitals, and can a bit of
+   local data fix it?
+4. **Uncertainty:** are the predicted probabilities reliable enough to know when not to trust the model?
 
 ## Data
 
-DRIAMS: Weis et al., Dryad, [doi:10.5061/dryad.bzkh1899q](https://doi.org/10.5061/dryad.bzkh1899q).
-Download **DRIAMS-A** only at first. Put it under `data/raw/` (this folder is git-ignored;
-never commit data).
+DRIAMS has spectra from four Swiss hospitals: DRIAMS-A from 2015 to 2018 and DRIAMS-B, C and D from 2018. Each
+spectrum is 6000 numbers, the intensities in 3 Da bins from 2 to 20 kDa. A spectrum counts as resistant if the
+lab result was R or I.
+
+Two things we changed while working on it:
+
+- **We removed the hospital hygiene samples from DRIAMS-A.** These are screening swabs grown on special media,
+  so almost all of them are resistant, and a model can recognise them from the spectrum. Keeping them made our
+  scores look better than the paper. The paper removes them too.
+- **All splits are grouped by patient,** so the same patient is never in training and testing.
+
+This cleaned version of the data is called v3 in the code. The data itself is not in the repository because it
+is too big. It can be downloaded from Dryad, doi:10.5061/dryad.bzkh1899q.
+
+## Project structure
 
 ```
-data/
-  raw/        # DRIAMS download (untouched)
-  processed/  # binned spectra / peak lists
-  splits/     # split files (patient-level, committed to git)
+notebooks/
+  download_driams_colab.ipynb    download DRIAMS on Colab
+  baselines_colab.ipynb          read the raw data, labels and the patient grouped splits
+  export_pairs_colab.ipynb       export the three pairs from DRIAMS-A
+  export_other_sites.ipynb       export the DRIAMS-B, C and D test sets
+  weis2022_tuning_colab.ipynb    the hyperparameter search of the paper, as a notebook
+  eda_spectra_story.ipynb        data exploration: what the spectra look like, hospitals, years,
+                                 and why we removed the hygiene samples (section 5b)
+src/amr/
+  config.py         paths and the data version
+  data.py, labels.py, splits.py, metrics.py    small helpers
+  make_v3.py        builds the cleaned data: no hygiene samples, new split grouped by patient
+  tune.py           baselines: nested 5 fold cross validation with a grouped search
+  mlp.py            the MLP we use everywhere
+  rqb.py            research question B: shared model against one model per pair
+  rqc.py            research question C: time, hospital and combined shift, and the recovery methods
+  rqc_figures.py    figures for research question C
+  rqc_interp.py     can a classifier tell the time periods or hospitals apart
+  shortcut.py       how well the hospital and the year can be predicted from a spectrum
+  calibration.py    calibration of the probabilities, inside DRIAMS-A and after a shift
+  importance.py     which m/z bins matter for resistance and for the hospital
+  poster_figs.py    the other figures on the poster
+data/splits/DRIAMS-A_v3/   the train and test split of every pair
+results/
+  weis2022_v3/      baseline results and the tuned settings
+  v3/               results of every research question, one folder each, plus figures/
+  figures/eda/      figures from the data exploration notebook
+tests/              small tests for the splits and metrics
+run_all_v3.sh       runs every step after tuning in one go
+poster/             the final poster
 ```
 
-**Splits are made at patient/isolate level, never at spectrum level.** The test set is
-fixed in week 1 and is not looked at until week 4.
-
-**Data versions.** All scripts read the version set by `AMR_VERSION` (default `v3`, see `src/amr/config.py`).
-
-| Version | DRIAMS-A data | Grouping | Files |
-|---|---|---|---|
-| `v3` (current) | Hospital-hygiene samples removed, as in Weis et al. (screening swabs on selective media: ~98% resistant and recognisable from the spectrum, see notebook 06, section 5b) | Patient, in every split including the inner tuning folds; new locked test set with no patient in the dev set | `data/processed/DRIAMS-A_v3/`, `data/splits/DRIAMS-A_v3/`, `results/weis2022_v3/`, `results/v3/` |
-| `v2` (first) | All workstations | Case (inner tuning folds not grouped) | `data/processed/DRIAMS-A/`, `data/splits/DRIAMS-A/`, `results/weis2022_v2/`, `results/rqC/`, ... |
-
-To build v3 locally, put the DRIAMS-A id files `<year>_strat.csv` in `data/raw/` next to the v2 export and run
-`PYTHONPATH=src python -m amr.make_v3`. Notebooks 01 and 03 make the same files on Colab (`DATA_VERSION = "v3"`).
-DRIAMS-B/C/D have no workstation field, so hygiene samples cannot be removed there.
-
-## Setup
+## How to run it
 
 ```bash
-python3.13 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pip install -e .
-pytest
 ```
 
-## Repository layout
+Put the exported DRIAMS-A files in `data/processed/DRIAMS-A/`, the other hospitals in `data/`, and the DRIAMS id
+files `<year>_strat.csv` in `data/raw/`. Then from the repository folder:
 
-```
-configs/     YAML experiment configs (seed, pair, model, split)
-src/amr/     data loading, splits, metrics, models; rqc.py = RQ (c) pipeline
-notebooks/   numbered in run order (see below)
-tests/       unit tests (splits, metrics)
-data/        raw/ and processed/ (git-ignored), splits/ (committed), *.npz site exports (git-ignored)
-results/     one folder per experiment: weis2022_v2/, rqC/, rqC_v1/
-poster/      A0 poster (Gemini beamerposter theme)
-docs/        project brief
+```bash
+PYTHONPATH=src python -m amr.make_v3          # cleaned data and splits
+PYTHONPATH=src python -m amr.tune             # baselines, takes about an hour
+bash run_all_v3.sh                            # research questions B and C, calibration, peaks
+PYTHONPATH=src python -m amr.poster_figs      # poster figures
+PYTHONPATH=src python -m amr.tune --evaluate-test   # final test set, run only once at the end
 ```
 
-| Notebook | What it does | Output |
-|---|---|---|
-| `00_download_driams_colab` | Download DRIAMS from Dryad (Colab) | Drive / `data/raw/` |
-| `01_baselines_colab` | First baselines, EDA, patient-level splits (v3: hygiene samples dropped) | `data/splits/DRIAMS-A_v3/` |
-| `02_weis2022_tuning_colab` | Weis et al. nested-CV tuning (LogReg, LightGBM, MLP); same as `python -m amr.tune` | `results/weis2022_v3/` |
-| `03_export_pairs_colab` | Export the 3 pairs from DRIAMS-A with split labels | `data/processed/DRIAMS-A_v3/*.npz` |
-| `04_export_other_sites` | Export DRIAMS-B/C/D 2018 test sets (label parsing fixed) | `data/*_cross_site.npz`, `data/*_combined.npz` |
-| `05_rqC_first_pass` | First pass of RQ (c); superseded by `python -m amr.rqc` | `results/rqC_v1/` |
-| `06_eda_spectra_story` | Simple EDA for the poster: spectra, species, hospitals, years; 5b = why hygiene samples were removed | `results/figures/eda/` |
+## Main results
 
-**Conventions.** Notebooks are numbered in run order. No personal paths: set `DRIAMS_ROOT`
-(folder containing DRIAMS-A/B/C/D) as an environment variable; everything else is relative to the
-repo. Results go to `results/<experiment>/`, file names without spaces. Never commit data.
+- **Baseline:** we get the same AUROC as the paper for *S. aureus*, 0.77 to 0.80, and *E. coli*, 0.68 to 0.74.
+  *K. pneumoniae* is lower, 0.59. With the hygiene samples kept in, the scores went up to 0.79 to 0.89, which
+  was only a shortcut.
+- **Research question B:** one shared model is never better than one model per pair, inside DRIAMS-A or after a
+  shift. Logistic regression loses the most.
+- **Research question C:** a new hospital costs up to 0.21 AUROC, a new year costs little. Simple fixes like
+  z score alignment or a few local labels only help in some cases. The hospital can be read from a spectrum
+  almost perfectly, but resistance and hospital use different peaks.
+- **Calibration:** the raw probabilities are off, but recalibrating fixes them inside DRIAMS-A. After a shift
+  this only works with about 50 labelled samples from the new hospital.
 
-## Evaluation protocol
+## Reference
 
-AUROC, **AUPRC**, sensitivity at clinically relevant specificity, and calibration
-(reliability diagram, ECE, Brier score). Report mean ± std over seeds/folds, or bootstrap
-CIs on the test set. See `src/amr/metrics.py`.
-
-## Status and to-do (updated 10 Dec 2026)
-
-Chosen research questions: **(b)** one model per pair vs. a shared model, and
-**(c)** generalisation over time and across hospitals.
-
-**Done**
-- [x] Weis et al. (2022) baselines reproduced on DRIAMS-A for all 3 pairs (LogReg, LightGBM, MLP; nested 5-fold CV grouped by `case_no`). `results/weis2022_v2/`
-- [x] RQ (c) first pass (temporal, cross-site, combined + recovery experiments). `results/rqC_v1/`, notebook 05
-- [x] RQ (c) checks: DRIAMS-B/C/D labels verified (Lukas's parser reproduces our DRIAMS-A labels 100%). *K. pneumoniae* at DRIAMS-B is a failure to transfer, not a label bug, and the estimate is very uncertain (18 resistant isolates; e.g. LogReg AUROC 0.40 [0.24, 0.56]).
-- [x] RQ (c) single pipeline `src/amr/rqc.py`: one implementation for all tables, tuned v2 models only, LightGBM few-shot fix (`min_child_samples=3`), bootstrap 95% CIs, no-skill AUPRC next to every AUPRC.
-- [x] Repo cleanup: one export notebook (04), numbered notebooks, `results/rqC_v1/`, no hard-coded paths.
-
-**Next (in this order)**
-1. [ ] **Finish the RQ (c) run** (`PYTHONPATH=src python -m amr.rqc`, about 1 h) and check `results/rqC/table_*.csv` against `results/rqC_v1/`. Replace the first-pass figures with figures from `results/rqC/`.
-2. [ ] **RQ (c) temporal leakage:** rerun with `--drop-locked-test` (keeps our locked DRIAMS-A test spectra out of training), or state in the limitations that the temporal test overlaps the tuning data.
-3. [ ] **Shortcut test:** can a model predict hospital (and year) from the spectrum alone? Supports the RQ (c) story.
-4. [ ] **RQ (b):** shared model across the 3 pairs (species/drug as inputs, or a multi-output network) vs. the per-pair models, on the same splits. This is also our second method family.
-5. [ ] **Interpretability (two analyses):** SHAP on LightGBM and L1-LogReg coefficients over m/z. Check for the MRSA PSM-mec peak near m/z 2415, and whether important regions are stable across folds, years and sites.
-6. [ ] **Calibration:** recalibrate (Platt or isotonic, fitted on inner folds); reliability diagrams, ECE and Brier before/after, within DRIAMS-A and at B/C/D (predictions saved in `results/rqC/preds/`).
-7. [ ] **Final test-set evaluation:** run once, after everything is frozen, with bootstrap 95% CIs.
-8. [x] **Explain the gap to Weis et al.:** explained by the hospital-hygiene samples (notebook 06, 5b). Fixed in data version v3; every result is being re-run on v3 (`python -m amr.tune`, then `rqc`, `rqb`, `shortcut`, `calibration`).
-9. [ ] **Poster** (A0, Gemini theme) with a limitations panel (single country, replicate spectra, small external sites, calibration under shift).
-10. [ ] **Reproducibility:** fill in the table below with one command per poster figure/table.
-
-## Reproducing results
-
-<!-- Fill in: one command per figure/table in the poster. -->
-
-| Output | Command |
-|--------|---------|
-| v3 dataset (`data/processed/DRIAMS-A_v3/`) | `PYTHONPATH=src python -m amr.make_v3` |
-| Baselines (`results/weis2022_v3/`) | `PYTHONPATH=src python -m amr.tune` |
-| RQ (c) tables (`results/v3/rqC/table_*.csv`) | `PYTHONPATH=src python -m amr.rqc --shared` |
-| RQ (b) table (`results/v3/rqB/table_rqb.csv`) | `PYTHONPATH=src python -m amr.rqb` |
-| Shortcut test, calibration (`results/v3/shortcut/`, `results/v3/calibration/`) | `PYTHONPATH=src python -m amr.shortcut`, `python -m amr.calibration` |
-| Peak overlap: resistance vs hospital vs hygiene, m/z 2415, dropping hospital bins (`results/v3/importance/`) | `PYTHONPATH=src python -m amr.importance` |
-| Final test set (`results/weis2022_v3/DRIAMS-A/test_results.csv`), once | `PYTHONPATH=src python -m amr.tune --evaluate-test` |
-| _TBD_  | _TBD_   |
-
-## Team
-
-<!-- Add team member names -->
-
-## References
-
-1. C. Weis et al., "Direct antimicrobial resistance prediction from clinical MALDI-TOF mass spectra using machine learning", *Nature Medicine* 28:164–174, 2022.
-2. C. Weis et al., "Topological and kernel-based microbial phenotype prediction from MALDI-TOF mass spectra", *Bioinformatics* (ISMB), 2020.
-3. A. Guerrero-López et al., "Automatic antibiotic resistance prediction in *Klebsiella pneumoniae* based on MALDI-TOF mass spectra", *Eng. Appl. of AI*, 2023.
-4. G. Visonà et al., "Multimodal learning in clinical proteomics: enhancing antimicrobial resistance prediction models with chemical information", *Bioinformatics*, 2023.
+C. Weis et al., "Direct antimicrobial resistance prediction from clinical MALDI-TOF mass spectra using machine
+learning", Nature Medicine 28, 164 to 174, 2022.

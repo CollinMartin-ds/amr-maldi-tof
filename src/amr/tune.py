@@ -1,4 +1,4 @@
-"""Nested-CV tuning of the Weis et al. (2022) baselines, as notebooks/02_weis2022_tuning_colab, with one fix.
+"""Nested-CV tuning of the Weis et al. (2022) baselines, as notebooks/weis2022_tuning_colab, with one fix.
 
 Same as notebook 02: dev set only; outer StratifiedGroupKFold(5, shuffle=True, random_state=0); the same models,
 pipelines and grids; inner 5-fold GridSearchCV scored by AUROC; per outer fold the best setting is refitted on the
