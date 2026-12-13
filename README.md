@@ -58,14 +58,17 @@ src/amr/
   shortcut.py       how well the hospital and the year can be predicted from a spectrum
   calibration.py    calibration of the probabilities, inside DRIAMS-A and after a shift
   importance.py     which m/z bins matter for resistance and for the hospital
+  uncertainty.py    uncertainty: ensembles, conformal prediction and selective prediction, inside
+                    DRIAMS-A and after a shift
   poster_figs.py    the other figures on the poster
 data/splits/DRIAMS-A_v3/   the train and test split of every pair
 results/
   weis2022_v3/      baseline results and the tuned settings
-  v3/               results of every research question, one folder each, plus figures/
+  v3/               results of every research question, one folder each (incl. uncertainty/), plus figures/
   figures/eda/      figures from the data exploration notebook
 tests/              small tests for the splits and metrics
 run_all_v3.sh       runs every step after tuning in one go
+run_uncertainty.py  runs the uncertainty pipeline
 poster/             the final poster
 ```
 
@@ -83,6 +86,7 @@ files `<year>_strat.csv` in `data/raw/`. Then from the repository folder:
 PYTHONPATH=src python -m amr.make_v3          # cleaned data and splits
 PYTHONPATH=src python -m amr.tune             # baselines, takes about an hour
 bash run_all_v3.sh                            # research questions B and C, calibration, peaks
+PYTHONPATH=src python -m amr.uncertainty      # uncertainty (results/v3/uncertainty/)
 PYTHONPATH=src python -m amr.poster_figs      # poster figures
 PYTHONPATH=src python -m amr.tune --evaluate-test   # final test set, run only once at the end
 ```

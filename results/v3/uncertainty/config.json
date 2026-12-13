@@ -1,0 +1,36 @@
+{
+  "settings": [
+    "within_A",
+    "temporal",
+    "cross_site",
+    "combined"
+  ],
+  "pairs": [
+    "S_aureus_oxacillin",
+    "E_coli_ceftriaxone",
+    "K_pneumoniae_ceftriaxone"
+  ],
+  "models": [
+    "lgbm",
+    "mlp"
+  ],
+  "k_lgbm": 10,
+  "k_mlp": 5,
+  "alpha": 0.05,
+  "max_err": 0.05,
+  "threshold": 0.5,
+  "n_boot": 1000,
+  "drop_locked_test": false,
+  "smoke": false,
+  "tables_only": false,
+  "redo": false,
+  "params": "/Users/lukas/dev/UC3M/ml4h-amr-maldi/results/weis2022_v2/DRIAMS-A/frozen_params.csv",
+  "out": "/Users/lukas/dev/UC3M/ml4h-amr-maldi/results/v3/uncertainty",
+  "lgbm_diversity": {
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5
+  },
+  "version": "v3",
+  "params_file": "/Users/lukas/dev/UC3M/ml4h-amr-maldi/results/weis2022_v2/DRIAMS-A/frozen_params.csv"
+}
